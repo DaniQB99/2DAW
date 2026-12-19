@@ -1,0 +1,47 @@
+// ==========================================================================
+// TRAMA URBANA · Funciones y Mixins
+// Autor: Daniel Quirós Barroso
+// ==========================================================================
+
+@use 'sass:math';
+@use 'variables' as v;
+
+// Función: convierte píxeles a rem (base 16px) para mantener proporciones escalables
+@function px-a-rem($px,$base: 16px) {
+  @return math.div($px,$base) * 1rem;
+}
+
+// Mixin sin parámetros: estilo base reutilizable para tarjetas
+@mixin tarjeta {
+  background-color: v.$color-blanco;
+  padding: px-a-rem(16px);
+  border-radius: v.$radio-borde;
+  box-shadow: v.$sombra-suave;
+}
+
+// Mixin con parámetros + @if/@else: genera botones asegurando buen contraste de texto
+@mixin boton($color-fondo,$fondo-oscuro: false) {
+  display: inline-block;
+  padding: px-a-rem(12px) px-a-rem(24px);
+  background-color: $color-fondo;
+  border-radius: v.$radio-pildora;
+  text-decoration: none;
+  font-family: v.$fuente-titulos;
+  font-weight: 700;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+
+  // Elige texto claro u oscuro según el color de fondo del botón
+  @if $fondo-oscuro {
+    color: v.$color-blanco;
+  } @else {
+    color: v.$color-oscuro;
+  }
+}
+
+// Mixin con parámetros: contenedor flexible con salto de línea y separación
+@mixin flex-fila($gap: v.$espaciado,$justify: center) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: $justify;
+  gap: $gap;
+}

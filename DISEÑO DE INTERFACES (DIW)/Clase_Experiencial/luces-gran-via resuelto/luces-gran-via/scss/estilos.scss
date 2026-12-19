@@ -1,0 +1,379 @@
+// ===== Luces de Gran Vía · estilos.scss =====
+@use 'variables' as v;
+@use 'mixins' as m;
+
+/* ===== 1. Reglas generales ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: v.$fuente-texto;
+  font-size: m.rem(16);
+  line-height: 1.6;
+  background: v.$color-fondo;
+  color: v.$color-texto;
+}
+
+h1, h2, h3 {
+  font-family: v.$fuente-titulos;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+section {
+  padding: m.rem(40) v.$separacion;
+}
+
+h2 {
+  font-size: m.rem(30);
+  color: v.$color-principal;
+  margin-top: 0;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+/* ===== 2. Cabecera fija ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: v.$color-principal;
+  color: v.$color-claro;
+  padding: m.rem(12) v.$separacion;
+  border-bottom: 4px solid v.$color-acento;
+
+  .logo {
+    margin: 0 0 m.rem(8);
+    font-size: m.rem(26);
+    letter-spacing: .08em;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: m.rem(8) m.rem(16);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    color: v.$color-claro;
+    text-decoration: none;
+
+    &:hover {
+      color: v.$color-acento;
+    }
+  }
+
+  @include m.desde(v.$bp-tablet) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .logo {
+      margin: 0;
+    }
+  }
+}
+
+/* ===== 3. Portada ===== */
+#inicio {
+  text-align: center;
+  padding: m.rem(80) v.$separacion;
+  background: linear-gradient(to bottom, v.$color-principal, v.$color-oscuro);
+  color: v.$color-claro;
+
+  h2 {
+    color: v.$color-claro;
+    font-size: m.rem(34);
+    text-shadow: 2px 3px 6px rgba(0, 0, 0, .5);
+  }
+
+  .boton {
+    @include m.boton(v.$color-acento, #F0C766);
+  }
+
+  @include m.desde(v.$bp-escritorio) {
+    h2 {
+      font-size: m.rem(56);
+    }
+  }
+}
+
+/* ===== 4. Cursos (tarjetas con Flexbox) ===== */
+.reparto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$separacion;
+  justify-content: center;
+}
+
+.personaje {
+  @include m.tarjeta;
+  position: relative;
+  flex: 0 1 100%;
+  max-width: 420px;
+  transition: transform .3s ease;
+
+  &:hover {
+    transform: scale(1.04);
+  }
+
+  img {
+    border-radius: m.rem(8);
+  }
+
+  h3 {
+    margin: m.rem(12) 0 m.rem(4);
+  }
+
+  .papel {
+    margin: 0;
+    font-weight: 700;
+    color: v.$color-principal;
+  }
+
+  .etiqueta {
+    position: absolute;
+    top: v.$separacion;
+    right: v.$separacion;
+    background: v.$color-acento;
+    color: v.$color-oscuro;
+    font-weight: 700;
+    font-size: m.rem(13);
+    padding: m.rem(4) m.rem(10);
+    border-radius: m.rem(20);
+  }
+
+  @include m.desde(v.$bp-tablet) {
+    flex: 0 1 calc(50% - #{v.$separacion * .5});
+  }
+
+  @include m.desde(v.$bp-escritorio) {
+    flex: 0 1 calc(33.333% - 1rem);
+  }
+}
+
+/* ===== 5. Servicios (Grid) ===== */
+.galeria {
+  display: grid;
+  gap: v.$separacion;
+  grid-template-areas:
+    "escena"
+    "orquesta"
+    "vestuario"
+    "ensayo";
+
+  figure {
+    color: v.$color-claro;
+    padding: v.$separacion;
+    border-radius: v.$radio;
+
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+
+    img {
+      flex: 1;
+      min-height: 0;
+      object-fit: cover;
+      border-radius: .5rem;
+    }
+
+    figcaption {
+      margin-top: m.rem(12);
+      font-style: italic;
+    }
+  }
+
+  // Una clase de color por foto, generada desde el mapa
+  @each $nombre, $color in v.$colores-galeria {
+    .#{$nombre} {
+      grid-area: #{$nombre};
+      background: $color;
+    }
+  }
+
+  @include m.desde(v.$bp-tablet) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "escena orquesta"
+      "vestuario ensayo";
+  }
+
+  @include m.desde(v.$bp-escritorio) {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      "escena orquesta orquesta"
+      "escena vestuario ensayo";
+  }
+}
+
+/* ===== 7. Tabla de funciones ===== */
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+
+  caption {
+    margin-bottom: m.rem(8);
+    font-style: italic;
+  }
+
+  th, td {
+    border: 1px solid v.$color-principal;
+    padding: m.rem(10);
+    text-align: center;
+  }
+
+  th {
+    background: v.$color-principal;
+    color: v.$color-claro;
+  }
+
+  tbody tr:nth-child(odd) {
+    background: #F3E3D3;
+  }
+
+  tbody tr:nth-child(even) {
+    background: v.$color-claro;
+  }
+}
+
+/* ===== 8. La compañía ===== */
+#compania {
+  overflow: hidden;
+
+  .foto {
+    float: left;
+    width: m.rem(150);
+    height: m.rem(150);
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 v.$separacion m.rem(8) 0;
+  }
+}
+
+/* ===== 9. Contacto, formulario y pie ===== */
+#contacto {
+  .horario {
+    list-style: none;
+    padding: 0;
+    max-width: 380px;
+
+    li {
+      padding: m.rem(6) 0;
+      border-bottom: 1px dashed v.$color-principal;
+    }
+  }
+
+  .redes {
+    display: flex;
+    gap: v.$separacion;
+    list-style: none;
+    padding: 0;
+  }
+
+  a {
+    color: v.$color-principal;
+    font-weight: 700;
+  }
+}
+
+.formulario {
+  max-width: 480px;
+
+  label {
+    display: block;
+    margin-top: m.rem(16);
+    font-weight: 700;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    margin-top: m.rem(4);
+    padding: m.rem(10);
+    border: 2px solid v.$color-principal;
+    border-radius: m.rem(8);
+    font-family: inherit;
+    font-size: m.rem(16);
+
+    &:focus {
+      outline: 3px solid v.$color-acento;
+    }
+  }
+
+  button {
+    @include m.boton(v.$color-acento, #F0C766);
+    margin-top: m.rem(16);
+    border: none;
+    cursor: pointer;
+  }
+}
+
+footer {
+  background: v.$color-oscuro;
+  color: v.$color-fondo;
+  text-align: center;
+  padding: v.$separacion;
+
+  a {
+    color: v.$color-acento;
+  }
+
+  .subir {
+    position: fixed;
+    bottom: m.rem(16);
+    right: m.rem(16);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+    @include m.boton(v.$color-acento, #F0C766);
+  }
+}
+
+/* ===== Panel lateral ===== */
+.info-util {
+  @include m.tarjeta;
+  margin: 0 v.$separacion 2.5rem;
+  border-left: 6px solid v.$color-acento;
+
+  h3 { margin: 0 0 .75rem; color: v.$color-principal; }
+  ul { margin: 0 0 .75rem; padding: 0; list-style: none; }
+  li { padding: .375rem 0; border-bottom: 1px dashed v.$color-principal; }
+  p  { margin: 0; font-style: italic; }
+}
+
+/* ===== Escritorio: contenido + panel lateral ===== */
+@include m.desde(v.$bp-escritorio) {
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    > section { grid-column: 1; }
+    > #inicio { grid-column: 1 / -1; }
+  }
+
+  .info-util {
+    grid-column: 2;
+    grid-row: 2 / span 6;
+    align-self: start;
+    position: sticky;
+    top: m.rem(96);
+    margin: 2.5rem v.$separacion 0 0;
+  }
+}

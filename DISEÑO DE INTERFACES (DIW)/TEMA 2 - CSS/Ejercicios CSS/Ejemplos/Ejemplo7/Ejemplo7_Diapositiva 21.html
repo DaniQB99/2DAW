@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Unidades de Medida en CSS - Ejemplo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Unidades Absolutas */
+
+        /* Píxeles (px) */
+        .caja-px {
+            width: 200px;
+            height: 100px;
+            background-color: #FF5733;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Centímetros (cm) */
+        .caja-cm {
+            width: 5cm;
+            height: 2.5cm;
+            background-color: #33B5FF;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Milímetros (mm) */
+        .caja-mm {
+            width: 50mm;
+            height: 25mm;
+            background-color: #75FF33;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Pulgadas (in) */
+        .caja-in {
+            width: 2in;
+            height: 1in;
+            background-color: #FF33A8;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Puntos (pt) */
+        .caja-pt {
+            width: 144pt; /* 2 pulgadas */
+            height: 72pt; /* 1 pulgada */
+            background-color: #8A33FF;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Picas (pc) */
+        .caja-pc {
+            width: 12pc; /* 2 pulgadas */
+            height: 6pc; /* 1 pulgada */
+            background-color: #FFBE33;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Unidades Relativas */
+
+        /* Porcentaje (%) */
+        .caja-porcentaje {
+            width: 80%;
+            height: 100px;
+            background-color: #33FFD5;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Em (em) */
+        .caja-em {
+            width: 20em;
+            height: 10em;
+            background-color: #FF3333;
+            color: #fff;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Rem (rem) */
+        .caja-rem {
+            width: 20rem;
+            height: 10rem;
+            background-color: #33FF57;
+            color: #000;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Viewport Width (vw) */
+        .caja-vw {
+            width: 50vw;
+            height: 20vh;
+            background-color: #FF33F6;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Viewport Height (vh) */
+        .caja-vh {
+            width: 80vw;
+            height: 30vh;
+            background-color: #3380FF;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Vmin */
+        .caja-vmin {
+            width: 50vmin;
+            height: 25vmin;
+            background-color: #B833FF;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Vmax */
+        .caja-vmax {
+            width: 30vmax;
+            height: 15vmax;
+            background-color: #FF8A33;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Ex (ex) */
+        .caja-ex {
+            width: 50ex;
+            height: 25ex;
+            background-color: #33FF9E;
+            color: #000;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        /* Ch (ch) */
+        .caja-ch {
+            width: 50ch;
+            height: 25ch;
+            background-color: #FF3380;
+            color: #fff;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Ejemplo de Unidades Absolutas y Relativas en CSS</h1>
+
+    <!-- Unidades Absolutas -->
+
+    <h2>Unidades Absolutas</h2>
+
+    <!-- Píxeles -->
+    <div class="caja-px">
+        width: 200px<br>
+        height: 100px
+    </div>
+
+    <!-- Centímetros -->
+    <div class="caja-cm">
+        width: 5cm<br>
+        height: 2.5cm
+    </div>
+
+    <!-- Milímetros -->
+    <div class="caja-mm">
+        width: 50mm<br>
+        height: 25mm
+    </div>
+
+    <!-- Pulgadas -->
+    <div class="caja-in">
+        width: 2in<br>
+        height: 1in
+    </div>
+
+    <!-- Puntos -->
+    <div class="caja-pt">
+        width: 144pt<br>
+        height: 72pt
+    </div>
+
+    <!-- Picas -->
+    <div class="caja-pc">
+        width: 12pc<br>
+        height: 6pc
+    </div>
+
+    <!-- Unidades Relativas -->
+
+    <h2>Unidades Relativas</h2>
+
+    <!-- Porcentaje -->
+    <div class="caja-porcentaje">
+        width: 80%<br>
+        height: 100px
+    </div>
+
+    <!-- Em -->
+    <div class="caja-em">
+        width: 20em<br>
+        height: 10em
+    </div>
+
+    <!-- Rem -->
+    <div class="caja-rem">
+        width: 20rem<br>
+        height: 10rem
+    </div>
+
+    <!-- Viewport Width (vw) -->
+    <div class="caja-vw">
+        width: 50vw<br>
+        height: 20vh
+    </div>
+
+    <!-- Viewport Height (vh) -->
+    <div class="caja-vh">
+        width: 80vw<br>
+        height: 30vh
+    </div>
+
+    <!-- Vmin -->
+    <div class="caja-vmin">
+        width: 50vmin<br>
+        height: 25vmin
+    </div>
+
+    <!-- Vmax -->
+    <div class="caja-vmax">
+        width: 30vmax<br>
+        height: 15vmax
+    </div>
+
+    <!-- Ex -->
+    <div class="caja-ex">
+        width: 50ex<br>
+        height: 25ex
+    </div>
+
+    <!-- Ch -->
+    <div class="caja-ch">
+        width: 50ch<br>
+        height: 25ch
+    </div>
+
+</body>
+</html>

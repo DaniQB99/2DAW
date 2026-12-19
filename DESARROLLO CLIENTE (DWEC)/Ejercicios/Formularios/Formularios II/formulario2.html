@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Formulario: correo y teléfono</title>
+</head>
+<body>
+  <!-- ampos comunes: text, email, password y number. -->
+
+<!-- PRÁCTICA LOCAL: action="#" no guarda datos. Un envío real requiere servidor. -->
+  <!-- PRÁCTICA: POST evita poner la contraseña en la URL; action="#" no almacena datos. -->
+<form action="#" method="POST"  target="_self">
+
+  <!-- Asociación EXPRESA (label + for/id): clic en "Correo" enfoca el input -->
+  <label for="email">Correo</label>
+  <!-- INPUT email: name = clave enviada; type="email" valida formato; required obliga a rellenar;
+       aria-describedby enlaza texto de ayuda; autocomplete sugiere correos guardados -->
+  <input id="email" name="email" type="email" required aria-describedby="ayuda-email" placeholder="tu@ejemplo.com" 
+  autocomplete="email">
+  <!-- Texto de ayuda referenciado por aria-describedby -->
+  <small id="ayuda-email">Ej.: nombre@dominio.com</small>
+
+  <br><br>
+
+  <!-- Asociación IMPLÍCITA: input dentro del label (no necesita id/for) -->
+  <label>Teléfono
+    <!-- INPUT tel: type="tel" (sin validación por sí solo); inputmode sugiere teclado numérico en móvil;
+         pattern/title ejemplo de validación; autocomplete usa token estándar -->
+    <input name="tel" type="tel" inputmode="tel" placeholder="+34 600 000 000"
+           pattern="[0-9+\-\s]{3,}" title="Solo dígitos, +, -, espacios (mín. 7)" autocomplete="tel-national">
+  </label>
+
+  <br><br>
+
+  <!-- Botón que envía el formulario -->
+  <button type="submit">Enviar</button>
+
+</form>
+  <!-- RECUERDA: required comprueba campos vacíos; no sustituye validación en servidor. -->
+</body>
+</html>

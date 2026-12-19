@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Textarea + Datalist</title>
+</head>
+<body>
+  <!-- Textarea y datalist: datalist propone, NO obliga a escoger. -->
+
+  <!-- PRÁCTICA LOCAL: action="#" no guarda datos. Un envío real requiere servidor. -->
+  <!-- En esta práctica usamos GET para observar los datos en la URL. No introducir contraseñas reales. -->
+  <form action="#" method="GET"  target="_self">
+
+    <!-- TEXTAREA: campo multilínea -->
+    <!-- label/for + id: asocia el nombre visible con el control -->
+    <!-- name: CLAVE que se envía; rows: líneas visibles; maxlength: límite de caracteres; placeholder: pista visual -->
+    <label for="bio">Bio</label><textarea id="bio" name="bio" rows="4" maxlength="200" placeholder="Cuéntanos algo..."></textarea>
+
+    <!-- DATALIST: lista de SUGERENCIAS para un input (no obliga a elegir) -->
+    <!-- list en el input enlaza con el datalist por su id; cada option value es una sugerencia -->
+    <!-- Si se necesita limitar a una lista fija, es más sencillo usar SELECT. -->
+    <label for="ciudad">Ciudad</label>
+    <input id="ciudad" name="ciudad" list="sugerencias-ciudad" placeholder="Escribe...">
+    <datalist id="sugerencias-ciudad">
+      <option value="Madrid"></option>
+      <option value="Barcelona"></option>
+      <option value="Sevilla"></option>
+    </datalist>
+
+    <!-- Botones de acción -->
+    <button type="reset">Limpiar</button>
+    <button type="submit">Enviar</button>
+
+  </form>
+  <!-- RECUERDA: required comprueba campos vacíos; no sustituye validación en servidor. -->
+</body>
+</html>

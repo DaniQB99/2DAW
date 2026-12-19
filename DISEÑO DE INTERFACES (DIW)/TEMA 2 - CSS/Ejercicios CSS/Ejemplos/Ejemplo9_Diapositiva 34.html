@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Imágenes de Fondo en CSS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .ejemplo {
+            width: 300px;
+            height: 200px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            background-image: url('https://placehold.co/60x40');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: scroll;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        /* Ejemplo 1: background-repeat */
+        .repeat {
+            background-repeat: repeat;
+            background-size: auto;
+        }
+        /* Ejemplo 2: background-repeat-x */
+        .repeat-x {
+            background-repeat: repeat-x;
+            background-size: auto;
+        }
+        /* Ejemplo 3: background-repeat-y */
+        .repeat-y {
+            background-repeat: repeat-y;
+            background-size: auto;
+        }
+        /* Ejemplo 4: background-size */
+        .size-contain {
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+        .size-cover {
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        .size-custom {
+            background-size: 150px 100px;
+            background-repeat: no-repeat;
+        }
+        /* Ejemplo 5: background-position */
+        .position-top-left {
+            background-position: top left;
+        }
+        .position-center {
+            background-position: center;
+        }
+        .position-bottom-right {
+            background-position: bottom right;
+        }
+        /* Ejemplo 6: background-attachment */
+        .attachment-fixed {
+            background-attachment: fixed;
+        }
+        .attachment-scroll {
+            background-attachment: scroll;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Ejemplos de Imágenes de Fondo en CSS</h1>
+
+    <div class="ejemplo repeat">
+        <p>background-repeat: repeat;</p>
+    </div>
+
+    <div class="ejemplo repeat-x">
+        <p>background-repeat: repeat-x;</p>
+    </div>
+
+    <div class="ejemplo repeat-y">
+        <p>background-repeat: repeat-y;</p>
+    </div>
+
+    <div class="ejemplo size-contain">
+        <p>background-size: contain;</p>
+    </div>
+
+    <div class="ejemplo size-cover">
+        <p>background-size: cover;</p>
+    </div>
+
+    <div class="ejemplo size-custom">
+        <p>background-size: 150px 100px;</p>
+    </div>
+
+    <div class="ejemplo position-top-left">
+        <p>background-position: top left;</p>
+    </div>
+
+    <div class="ejemplo position-center">
+        <p>background-position: center;</p>
+    </div>
+
+    <div class="ejemplo position-bottom-right">
+        <p>background-position: bottom right;</p>
+    </div>
+
+    <div class="ejemplo attachment-fixed">
+        <p>background-attachment: fixed;</p>
+        <p>Desplaza la página para ver el efecto.</p>
+    </div>
+
+    <div class="ejemplo attachment-scroll">
+        <p>background-attachment: scroll;</p>
+        <p>Desplaza la página para ver el efecto.</p>
+    </div>
+
+</body>
+</html>

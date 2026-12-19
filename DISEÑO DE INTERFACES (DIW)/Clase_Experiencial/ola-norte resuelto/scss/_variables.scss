@@ -1,0 +1,29 @@
+// ===== Variables del diseño · Ola Norte =====
+
+// Colores de la paleta
+$color-fondo:     #F2FAFC;
+$color-texto:     #12303B;
+$color-principal: #0B6E8A;
+$color-acento:    #FF7A45;
+$color-oscuro:    #0A2A35;
+$color-claro:     #FFFFFF;
+
+// Fuentes (con su alternativa genérica)
+$fuente-titulos: "Trebuchet MS", sans-serif;
+$fuente-texto:   "Palatino Linotype", Palatino, serif;
+
+// Puntos de corte
+$bp-tablet:     768px;
+$bp-escritorio: 1200px;
+
+// Valores que se repiten
+$radio:      14px;
+$separacion: 1.5rem;
+
+// Mapa de colores de los servicios (se recorre con @each)
+$colores-servicios: (
+  alquiler:    #0B6E8A,
+  tienda:      #1F7A62,
+  fotos:       #6A4C93,
+  alojamiento: #B5472F
+);

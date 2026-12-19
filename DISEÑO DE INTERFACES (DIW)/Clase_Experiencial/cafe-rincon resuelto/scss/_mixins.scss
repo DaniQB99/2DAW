@@ -1,0 +1,46 @@
+// ===== Funciones y mixins =====
+@use 'sass:math';
+@use 'sass:color';
+@use 'variables' as v;
+
+// Función: convierte píxeles a rem (base 16 px)
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+// Mixin sin parámetros: estilo de tarjeta
+@mixin tarjeta {
+  background: v.$color-claro;
+  padding: v.$separacion;
+  border-radius: v.$radio;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+}
+
+// Mixin con parámetros: botón. El color del texto depende del fondo (@if / @else)
+@mixin boton($fondo, $fondo-hover) {
+  display: inline-block;
+  padding: rem(12) rem(28);
+  background: $fondo;
+  border-radius: v.$radio;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background .3s ease, transform .3s ease;
+
+  @if color.channel($fondo, 'lightness', $space: hsl) > 55% {
+    color: v.$color-oscuro;
+  } @else {
+    color: v.$color-claro;
+  }
+
+  &:hover {
+    background: $fondo-hover;
+    transform: translateY(-2px);
+  }
+}
+
+// Mixin de media query mobile-first (min-width)
+@mixin desde($ancho) {
+  @media (min-width: $ancho) {
+    @content;
+  }
+}

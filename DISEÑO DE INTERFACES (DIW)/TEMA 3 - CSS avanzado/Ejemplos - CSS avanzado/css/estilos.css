@@ -1,0 +1,45 @@
+/* ---- Estilos generales ---- */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 1rem;
+  background: #eef0f3;
+}
+
+h1 {
+  text-align: center;
+  color: #2D303B;
+}
+
+.tarjeta {
+  background: #40C0CC;
+  color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.tarjeta h2 {
+  margin-top: 0;
+}
+
+/* ---- MÓVIL (base, mobile-first): 1 columna ---- */
+.tarjetas {
+  display: grid;
+  gap: 1rem;
+}
+
+/* ---- TABLET: a partir de 768px, 2 columnas ---- */
+@media (min-width: 768px) {
+  .tarjetas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---- ESCRITORIO: a partir de 1280px, 3 columnas ---- */
+@media (min-width: 1280px) {
+  .tarjetas {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}

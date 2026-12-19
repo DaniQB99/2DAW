@@ -1,0 +1,38 @@
+/* ===== BASE: se aplica siempre ===== */
+body { font-family: Arial, sans-serif; margin: 0; }
+header, nav, main, aside { padding: 1rem; }
+.banner { height: 150px; background-size: cover; background-position: center; }
+.aviso { display: none; }
+header, nav, main, aside, .banner, .aviso {
+  border: 2px solid #2D303B;
+}
+
+/* ===== MÓVIL: hasta 767px ===== */
+@media (max-width: 767px) {
+  header { background: #40C0CC; }                        /* color */
+  h1 { font-size: 1.4rem; }                              /* tamaño de texto */
+  .layout { display: flex; flex-direction: column; }     /* posición: aside abajo */
+  .banner { background-image: url("../img/movil.jpg"); } /* imagen */
+  aside { display: none; }                               /* ocultar */
+}
+
+/* ===== TABLET: de 768px a 1279px ===== */
+@media (min-width: 768px) and (max-width: 1279px) {
+  header { background: #FCC624; }
+  h1 { font-size: 2rem; }
+  .layout { display: flex; }
+  main { flex: 2; }
+  aside { flex: 1; }
+  .banner { background-image: url("../img/tablet.jpg"); }
+}
+
+/* ===== ESCRITORIO: a partir de 1280px ===== */
+@media (min-width: 1280px) {
+  header { background: #B8A9E8; }
+  h1 { font-size: 2.6rem; }
+  .layout { display: flex; flex-direction: row-reverse; } /* lateral a la izquierda */
+  main { flex: 3; }
+  aside { flex: 1; }
+  .banner { background-image: url("../img/escritorio.jpg"); }
+  .aviso { display: block; }                               /* mostrar */
+}

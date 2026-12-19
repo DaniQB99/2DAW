@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Campos de texto comunes — demo</title>
+</head>
+<body>
+  <!-- Correo y teléfono: type=tel NO valida el formato por sí mismo. -->
+  <!-- PRÁCTICA LOCAL: action="#" no guarda datos. Un envío real requiere servidor. -->
+  <!-- En esta práctica usamos GET para observar los datos en la URL. No introducir contraseñas reales. -->
+  <!-- Regla general: solo los controles con atributo name se envían al servidor -->
+  <form action="#" method="GET"  target="_self">
+
+    <!-- Label: texto visible del campo “Nick” (clic en el label = foco en el input) -->
+    <!-- Input Nick: id enlaza con el label (for="nick"); name = clave enviada; type="text"; required; minlength/maxlength; placeholder guía -->
+    <label for="nick">Nick</label>
+    <input id="nick" name="nick" type="text" required minlength="3" maxlength="12" placeholder="3-12 caracteres">
+
+    <!-- Label del email -->
+    <!-- Input Email: type="email" valida formato; autocomplete sugiere correos guardados; required obliga a rellenar -->
+    <label for="mail">Email</label>
+    <input id="mail" name="mail" type="email" autocomplete="email" required>
+
+    <!-- Label de la contraseña -->
+    <!-- Input Contraseña: type="password" oculta; required; minlength; pattern exige al menos una letra y un dígito; title muestra ayuda -->
+    <label for="pass">Contraseña</label>
+    <input id="pass" name="pass" type="password" required minlength="8" pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}" 
+    title="Mínimo 8, letras y números">
+
+    <!-- Label de la edad -->
+    <!-- Input Edad: type="number"; min/max definen rango; step="1" incrementos de 1; inputmode="numeric" sugiere teclado numérico en móvil -->
+    <label for="age">Edad</label>
+    <input id="age" name="age" type="number" min="0" max="120" step="1" inputmode="numeric" placeholder="0–120">
+
+    <!-- Botones -->
+    <button type="reset">Limpiar</button><button type="submit">Enviar</button>
+  </form>
+  <!-- RECUERDA: required comprueba campos vacíos; no sustituye validación en servidor. -->
+</body>
+</html>

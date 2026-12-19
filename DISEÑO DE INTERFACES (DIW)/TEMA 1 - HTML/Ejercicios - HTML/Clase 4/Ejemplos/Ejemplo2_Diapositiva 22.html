@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejemplo de etiquetas de imagen e iframe</title>
+    <style>
+        /* Estilos opcionales para mejorar la presentación */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .canvas-container {
+            border: 1px solid #ccc;
+            margin: 20px 0;
+        }
+        figure {
+            margin: 20px 0;
+            text-align: center;
+        }
+        svg {
+            display: block;
+            margin: 20px auto;
+        }
+        .iframe-container {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ejemplo de etiquetas de imagen e iframe</h1>
+
+    <!-- Ejemplo de iframe -->
+    <h2>Ejemplo de &lt;iframe&gt;</h2>
+    <p>A continuación se muestra un iframe que carga una página web externa:</p>
+    <div class="iframe-container">
+        <iframe src="https://www.wikipedia.org" width="600" height="400" title="Iframe de ejemplo"></iframe>
+    </div>
+
+    <!-- Ejemplo de <img>, <map>, y <area> -->
+    <h2>Mapa de imagen con &lt;img&gt;, &lt;map&gt;, y &lt;area&gt;</h2>
+    <p>Haz clic en las diferentes áreas de la imagen para ir a distintos enlaces:</p>
+    <img src="https://placehold.co/600x400" alt="Mapa de imagen" usemap="#mapa-ejemplo">
+    <map name="mapa-ejemplo">
+        <area shape="rect" coords="50,50,250,350" alt="Sección 1" href="https://es.wikipedia.org/wiki/Sección_1">
+        <area shape="circle" coords="400,200,100" alt="Sección 2" href="https://es.wikipedia.org/wiki/Sección_2">
+    </map>
+
+    <!-- Ejemplo de <canvas> -->
+    <h2>Gráfico con &lt;canvas&gt;</h2>
+    <p>Dibujo realizado en un canvas:</p>
+    <canvas id="miCanvas" width="600" height="200" class="canvas-container">
+        Tu navegador no soporta el elemento canvas.
+    </canvas>
+
+    <!-- Ejemplo de <figure> y <figcaption> -->
+    <h2>Imagen con leyenda usando &lt;figure&gt; y &lt;figcaption&gt;</h2>
+    <figure>
+        <img src="https://placehold.co/400x300" alt="Imagen de ejemplo">
+        <figcaption>Figura 1: Esta es una imagen con su leyenda.</figcaption>
+    </figure>
+
+    <!-- Ejemplo de <picture> -->
+    <h2>Imagen adaptable con &lt;picture&gt;</h2>
+    <p>La imagen cambia según el tamaño de la pantalla:</p>
+    <picture>
+        <source media="(min-width: 800px)" srcset="https://placehold.co/800x600">
+        <source media="(min-width: 500px)" srcset="https://placehold.co/500x375">
+        <img src="https://placehold.co/300x225" alt="Imagen adaptable">
+    </picture>
+
+    <!-- Ejemplo de <svg> -->
+    <h2>Gráfico vectorial con &lt;svg&gt;</h2>
+    <p>Ejemplo de una imagen SVG:</p>
+    <svg width="100" height="100">
+        <circle cx="50" cy="50" r="40" stroke="blue" stroke-width="4" fill="lightblue" />
+    </svg>
+
+    <!-- Script para dibujar en el canvas -->
+    <script>
+        var canvas = document.getElementById('miCanvas');
+        var ctx = canvas.getContext('2d');
+
+        // Fondo
+        ctx.fillStyle = '#f0f0f0';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Texto
+        ctx.fillStyle = 'black';
+        ctx.font = '30px Arial';
+        ctx.fillText('Hola, Canvas', 200, 100);
+
+        // Línea
+        ctx.beginPath();
+        ctx.moveTo(50, 150);
+        ctx.lineTo(550, 150);
+        ctx.strokeStyle = 'red';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+    </script>
+</body>
+</html>

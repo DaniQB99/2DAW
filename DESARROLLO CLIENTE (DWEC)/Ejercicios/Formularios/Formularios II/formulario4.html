@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radios, Checkbox y Select</title>
+</head>
+<body>
+  <!-- Radio, checkbox y select: grupos y valores enviados. -->
+<form action="#" method="GET"  target="_self">
+
+  <!-- FIELDSET + LEGEND: agrupa controles relacionados y da un título accesible -->
+  <fieldset>
+    <legend>Método de pago</legend>
+    <!-- RADIO: mismo name => selección exclusiva; value = dato enviado; checked = preseleccionada -->
+    <label><input type="radio" name="pago" value="tarjeta" checked> Tarjeta</label>
+    <label><input type="radio" name="pago" value="paypal"> PayPal</label>
+    <!-- (Opcional) Para obligar a elegir, añade required a un radio del grupo -->
+  </fieldset>
+
+  <!-- CHECKBOX: interruptor independiente; si no está marcado NO se envía; value = dato cuando está marcado -->
+  <label><input type="checkbox" name="boletin" value="si"> Recibir boletín</label>
+
+  <!-- SELECT: desplegable; id/for enlazan label y control; required obliga a elegir; optgroup agrupa opciones -->
+  <label for="pais">País</label>
+  <select id="pais" name="pais" required>
+    <option value="" selected disabled>Selecciona un país</option>
+    <optgroup label="Europa">
+      <option value="es">España</option>
+      <option value="fr">Francia</option>
+    </optgroup>
+    <optgroup label="América">
+      <option value="mx">México</option>
+    </optgroup>
+  </select>
+
+  <!-- Botones -->
+  <button type="reset">Limpiar</button>
+  <button type="submit">Enviar</button>
+
+</form>
+  <!-- RECUERDA: required comprueba campos vacíos; no sustituye validación en servidor. -->
+</body>
+</html>

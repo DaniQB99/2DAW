@@ -1,0 +1,508 @@
+// ==========================================================================
+// TRAMA URBANA · Hoja de estilos principal (Mobile-First)
+// Autor: Daniel Quirós Barroso
+// Ciclo: 2.º CFGS DAW · Diseño de Interfaces Web (Reto 1)
+// ==========================================================================
+
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// --------------------------------------------------------------------------
+// 1. REGLAS GENERALES
+// --------------------------------------------------------------------------
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: v.$fuente-texto;
+  background-color: v.$color-fondo;
+  color: v.$color-oscuro;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: v.$fuente-titulos;
+  margin-top: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+section {
+  padding: m.px-a-rem(40px) m.px-a-rem(16px);
+  // Evita que la cabecera fija tape el título al navegar por anclas (#)
+  scroll-margin-top: m.px-a-rem(100px);
+
+  h2 {
+    color: v.$color-principal;
+    text-transform: uppercase;
+    font-size: m.px-a-rem(26px);
+    letter-spacing: 1px;
+    margin-bottom: v.$espaciado;
+  }
+}
+
+// --------------------------------------------------------------------------
+// 2. CABECERA FIJA (STICKY) Y MENÚ DE NAVEGACIÓN
+// --------------------------------------------------------------------------
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: v.$color-oscuro;
+  padding: m.px-a-rem(16px);
+  text-align: center;
+
+  .logo {
+    color: v.$color-acento;
+    font-size: m.px-a-rem(22px);
+    letter-spacing: 2px;
+    margin: 0 0 m.px-a-rem(12px) 0;
+  }
+
+  nav {
+    @include m.flex-fila(m.px-a-rem(8px) m.px-a-rem(16px), center);
+
+    a {
+      color: v.$color-fondo;
+      text-decoration: none;
+      font-size: m.px-a-rem(14px);
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: v.$color-acento;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 3. PORTADA (#inicio)
+// --------------------------------------------------------------------------
+.portada {
+  // Degradado oscuro sobre la imagen para garantizar la legibilidad del texto
+  background:
+    linear-gradient(to bottom, rgba(196, 87, 46, 0.8), rgba(26, 26, 26, 0.92)),
+    url('../img/portada.jpg');
+  background-size: cover;
+  background-position: center;
+  color: v.$color-blanco;
+  text-align: center;
+  padding: m.px-a-rem(72px) m.px-a-rem(24px);
+
+  h2 {
+    color: v.$color-blanco;
+    font-size: m.px-a-rem(34px);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+    margin-bottom: m.px-a-rem(16px);
+  }
+
+  .eslogan {
+    max-width: 560px;
+    margin: 0 auto m.px-a-rem(28px);
+    font-size: m.px-a-rem(16px);
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .boton {
+    @include m.boton(v.$color-acento, false);
+
+    &:hover {
+      background-color: v.$color-principal;
+      color: v.$color-blanco;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 4. TARJETAS DE NOVEDADES (#novedades)
+// --------------------------------------------------------------------------
+.productos {
+  @include m.flex-fila(v.$espaciado, center);
+}
+
+.producto {
+  @include m.tarjeta;
+  position: relative; // Referencia para posicionar la etiqueta en la esquina
+  width: 100%;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: scale(1.03);
+    box-shadow: v.$sombra-hover;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: m.px-a-rem(6px);
+    margin-bottom: m.px-a-rem(14px);
+  }
+
+  h3 {
+    font-size: m.px-a-rem(18px);
+    color: v.$color-oscuro;
+    margin-bottom: m.px-a-rem(6px);
+  }
+
+  .precio {
+    color: v.$color-principal;
+    font-weight: 700;
+    font-size: m.px-a-rem(17px);
+    margin: 0;
+
+    del {
+      color: v.$color-secundario;
+      font-weight: 400;
+      font-size: m.px-a-rem(14px);
+      margin-left: m.px-a-rem(6px);
+    }
+  }
+
+  .etiqueta {
+    position: absolute;
+    top: m.px-a-rem(24px);
+    right: m.px-a-rem(24px);
+    background-color: v.$color-acento;
+    color: v.$color-oscuro;
+    font-family: v.$fuente-titulos;
+    font-size: m.px-a-rem(12px);
+    font-weight: 700;
+    padding: m.px-a-rem(4px) m.px-a-rem(10px);
+    border-radius: m.px-a-rem(4px);
+    text-transform: uppercase;
+
+    &.descuento {
+      background-color: v.$color-principal;
+      color: v.$color-blanco;
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 5. COLECCIONES CON CSS GRID (#colecciones)
+// --------------------------------------------------------------------------
+.colecciones {
+  display: grid;
+  gap: v.$espaciado;
+  grid-template-columns: 1fr;
+  // En móvil: los 4 bloques apilados en una sola columna
+  grid-template-areas:
+    "mujer"
+    "hombre"
+    "accesorios"
+    "rebajas";
+
+  > div {
+    background-color: v.$color-blanco;
+    border-radius: v.$radio-borde;
+    overflow: hidden;
+    box-shadow: v.$sombra-suave;
+    display: flex;
+    flex-direction: column;
+
+    img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    h3 {
+      padding: m.px-a-rem(16px) m.px-a-rem(16px) m.px-a-rem(4px);
+      margin: 0;
+      font-size: m.px-a-rem(20px);
+      color: v.$color-oscuro;
+      text-transform: uppercase;
+    }
+
+    p {
+      padding: 0 m.px-a-rem(16px) m.px-a-rem(18px);
+      margin: 0;
+      color: v.$color-secundario;
+      font-size: m.px-a-rem(14px);
+    }
+  }
+}
+
+// Bucle @each: asigna automáticamente grid-area y borde superior a cada colección
+@each $nombre, $color in v.$colores-colecciones {
+  .col-#{$nombre} {
+    grid-area: $nombre;
+    border-top: 5px solid $color;
+  }
+}
+
+// Destaque visual adicional para el bloque de Rebajas
+.col-rebajas h3 {
+  color: v.$color-principal;
+}
+
+// --------------------------------------------------------------------------
+// 6. GUÍA DE TALLAS (#tallas)
+// --------------------------------------------------------------------------
+.tabla-contenedor {
+  // Permite desplazamiento horizontal en pantallas estrechas sin romper el diseño
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  background-color: v.$color-blanco;
+  box-shadow: v.$sombra-suave;
+
+  caption {
+    caption-side: bottom;
+    padding-top: m.px-a-rem(10px);
+    color: v.$color-secundario;
+    font-size: m.px-a-rem(13px);
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: m.px-a-rem(12px) m.px-a-rem(16px);
+    border: 1px solid v.$color-borde;
+    text-align: center;
+  }
+
+  th {
+    background-color: v.$color-principal;
+    color: v.$color-blanco;
+    font-family: v.$fuente-titulos;
+    text-transform: uppercase;
+  }
+
+  // Filas alternas con color suave para facilitar la lectura
+  tbody tr:nth-child(even) {
+    background-color: v.$color-fondo;
+  }
+
+  tbody td:first-child {
+    font-weight: 700;
+  }
+}
+
+// --------------------------------------------------------------------------
+// 7. SOBRE NOSOTROS (#nosotros)
+// --------------------------------------------------------------------------
+.nosotros {
+  // Contiene la imagen flotante dentro de la sección
+  overflow: hidden;
+
+  .foto-tienda {
+    float: left;
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 m.px-a-rem(20px) m.px-a-rem(12px) 0;
+    border: 3px solid v.$color-acento;
+  }
+
+  p {
+    margin-top: 0;
+    margin-bottom: m.px-a-rem(16px);
+  }
+
+  abbr {
+    text-decoration: underline dotted v.$color-principal;
+    cursor: help;
+  }
+}
+
+// --------------------------------------------------------------------------
+// 8. CONTACTO (#contacto)
+// --------------------------------------------------------------------------
+#contacto {
+  h3 {
+    color: v.$color-oscuro;
+    margin: m.px-a-rem(20px) 0 m.px-a-rem(8px);
+    font-size: m.px-a-rem(18px);
+  }
+
+  .horario {
+    list-style: none;
+    padding: m.px-a-rem(12px) m.px-a-rem(16px);
+    margin: 0 0 m.px-a-rem(20px);
+    background-color: v.$color-blanco;
+    border-left: 4px solid v.$color-principal;
+    border-radius: 0 v.$radio-borde v.$radio-borde 0;
+
+    li {
+      padding: m.px-a-rem(4px) 0;
+    }
+  }
+
+  p a {
+    color: v.$color-principal;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .redes {
+    @include m.flex-fila(m.px-a-rem(12px), flex-start);
+    margin-top: m.px-a-rem(20px);
+
+    a {
+      @include m.boton(v.$color-oscuro, true);
+      padding: m.px-a-rem(8px) m.px-a-rem(18px);
+      font-size: m.px-a-rem(14px);
+
+      &:hover {
+        background-color: v.$color-principal;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// 9. PIE DE PÁGINA Y BOTÓN FIJO «SUBIR»
+// --------------------------------------------------------------------------
+footer {
+  background-color: v.$color-oscuro;
+  color: v.$color-fondo;
+  text-align: center;
+  padding: m.px-a-rem(32px) m.px-a-rem(16px);
+  margin-top: m.px-a-rem(32px);
+  font-size: m.px-a-rem(14px);
+
+  p {
+    margin: m.px-a-rem(6px) 0;
+  }
+
+  a {
+    color: v.$color-acento;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.subir {
+  @include m.boton(v.$color-acento, false);
+  position: fixed;
+  bottom: m.px-a-rem(20px);
+  right: m.px-a-rem(20px);
+  z-index: 90;
+  padding: m.px-a-rem(10px) m.px-a-rem(18px);
+  font-size: m.px-a-rem(14px);
+  box-shadow: 0 4px 12px rgba(26, 26, 26, 0.25);
+
+  &:hover {
+    background-color: v.$color-principal;
+    color: v.$color-blanco;
+    transform: translateY(-2px);
+  }
+}
+
+// --------------------------------------------------------------------------
+// 10. ADAPTACIÓN RESPONSIVE (TABLETA: a partir de 768px)
+// --------------------------------------------------------------------------
+@media (min-width: v.$bp-tablet) {
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: m.px-a-rem(16px) m.px-a-rem(32px);
+    text-align: left;
+
+    .logo {
+      margin-bottom: 0;
+    }
+  }
+
+  section {
+    padding: m.px-a-rem(48px) m.px-a-rem(32px);
+    scroll-margin-top: m.px-a-rem(72px);
+  }
+
+  // 2 tarjetas por fila descontando el espacio del gap
+  .producto {
+    width: calc((100% - #{v.$espaciado}) / 2);
+  }
+
+  // Colecciones en cuadrícula de 2 columnas
+  .colecciones {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "mujer hombre"
+      "accesorios rebajas";
+  }
+
+  .nosotros .foto-tienda {
+    width: 170px;
+    height: 170px;
+    margin: 0 m.px-a-rem(28px) m.px-a-rem(16px) 0;
+  }
+}
+
+// --------------------------------------------------------------------------
+// 11. ADAPTACIÓN RESPONSIVE (ESCRITORIO: a partir de 1200px)
+// --------------------------------------------------------------------------
+@media (min-width: v.$bp-escritorio) {
+  header {
+    padding: m.px-a-rem(16px) m.px-a-rem(48px);
+  }
+
+  // Centra el contenido principal con ancho máximo de 1200px
+  main {
+    max-width: v.$ancho-maximo;
+    margin: 0 auto;
+  }
+
+  .portada {
+    padding: m.px-a-rem(96px) m.px-a-rem(32px);
+
+    h2 {
+      font-size: m.px-a-rem(48px);
+    }
+
+    .eslogan {
+      font-size: m.px-a-rem(18px);
+    }
+  }
+
+  // 3 tarjetas por fila descontando los 2 huecos (gap * 2)
+  .producto {
+    width: calc((100% - (#{v.$espaciado} * 2)) / 3);
+  }
+
+  // Rebajas destaca ocupando 2 filas a la izquierda, fiel al wireframe
+  .colecciones {
+    grid-template-columns: 1.15fr 1fr 1fr;
+    grid-template-areas:
+      "rebajas mujer hombre"
+      "rebajas accesorios accesorios";
+
+    .col-rebajas img {
+      flex: 1;
+      min-height: 220px;
+    }
+  }
+
+  // La tabla se adapta al ancho completo sin scroll horizontal
+  table {
+    min-width: auto;
+  }
+}

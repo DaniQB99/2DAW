@@ -1,0 +1,29 @@
+// ===== Variables del diseño · Rincón del Café =====
+
+// Colores de la paleta
+$color-fondo:     #FFF8F0;
+$color-texto:     #3B2A20;
+$color-principal: #6F4E37;
+$color-acento:    #D98E04;
+$color-oscuro:    #2B1B14;
+$color-claro:     #FFFFFF;
+
+// Fuentes (con su alternativa genérica)
+$fuente-titulos: Georgia, serif;
+$fuente-texto:   Verdana, sans-serif;
+
+// Puntos de corte
+$bp-tablet:     768px;
+$bp-escritorio: 1200px;
+
+// Valores que se repiten
+$radio:      12px;
+$separacion: 1.5rem;
+
+// Mapa de colores de las categorías (se recorre con @each)
+$colores-categorias: (
+  cafes:  #6F4E37,
+  tes:    #5B7F4A,
+  dulces: #B24F66,
+  brunch: #B87503
+);

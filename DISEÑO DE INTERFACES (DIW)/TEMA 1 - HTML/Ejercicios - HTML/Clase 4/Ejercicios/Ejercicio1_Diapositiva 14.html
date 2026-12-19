@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Registro de Usuario</title>
+</head>
+<body>
+    <h1>Registro de Usuario</h1>
+    <form action="registro.php" method="post" enctype="multipart/form-data" autocomplete="on">
+        <!-- Nombre Completo -->
+        <label for="nombre">Nombre Completo (<strong>input type="text</strong>):</label>
+        <input type="text" id="nombre" name="nombre" required><br><br>
+
+        <!-- Correo Electrónico -->
+        <label for="email">Correo Electrónico (<strong>input type="email</strong>):</label>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <!-- Contraseña -->
+        <label for="password">Contraseña (<strong>input type="password</strong>):</label>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <!-- Fecha de Nacimiento -->
+        <label for="fecha_nacimiento">Fecha de Nacimiento (<strong>input type="date</strong>):</label>
+        <input type="date" id="fecha_nacimiento" name="fecha_nacimiento"><br><br>
+
+        <!-- Género -->
+        <label>Género (<strong>input type="radio</strong>):</label><br>
+        <input type="radio" id="masculino" name="genero" value="Masculino">
+        <label for="masculino">Masculino</label><br>
+        <input type="radio" id="femenino" name="genero" value="Femenino">
+        <label for="femenino">Femenino</label><br>
+
+        <!-- Intereses -->
+        <label>Intereses (<strong>input type="checkbox</strong>):</label><br>
+        <input type="checkbox" id="deportes" name="intereses[]" value="Deportes">
+        <label for="deportes">Deportes</label><br>
+        <input type="checkbox" id="musica" name="intereses[]" value="Música">
+        <label for="musica">Música</label><br>
+        <input type="checkbox" id="tecnologia" name="intereses[]" value="Tecnología">
+        <label for="tecnologia">Tecnología</label><br><br>
+
+        <!-- País -->
+        <label for="pais">País (<strong>select</strong>):</label>
+        <select id="pais" name="pais">
+            <option value="">Seleccione un país</option>
+            <option value="es">España</option>
+            <option value="mx">México</option>
+            <option value="ar">Argentina</option>
+        </select><br><br>
+
+        <!-- Foto de Perfil -->
+        <label for="foto">Foto de Perfil (<strong>input type="file</strong>):</label>
+        <input type="file" id="foto" name="foto"><br><br>
+
+        <!-- Botones -->
+        <input type="submit" value="Registrarse">
+        <input type="reset" value="Restablecer">
+    </form>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Airbnbnb</title>
+	<link rel="stylesheet" type="text/css" href="css/estilos.css">
+</head>
+<body>
+	<header>
+		<div class="header-content">
+			<div class="logo">
+				<svg viewBox="0 0 1000 1000" role="img" aria-label="Inicio" focusable="false" style="height:1em;width:1em;display:block;fill:#ffffff"><path d="m499.3 736.7c-51-64-81-120.1-91-168.1-10-39-6-70 11-93 18-27 45-40 80-40s62 13 80 40c17 23 21 54 11 93-11 49-41 105-91 168.1zm362.2 43c-7 47-39 86-83 105-85 37-169.1-22-241.1-102 119.1-149.1 141.1-265.1 90-340.2-30-43-73-64-128.1-64-111 0-172.1 94-148.1 203.1 14 59 51 126.1 110 201.1-37 41-72 70-103 88-24 13-47 21-69 23-101 15-180.1-83-144.1-184.1 5-13 15-37 32-74l1-2c55-120.1 122.1-256.1 199.1-407.2l2-5 22-42c17-31 24-45 51-62 13-8 29-12 47-12 36 0 64 21 76 38 6 9 13 21 22 36l21 41 3 6c77 151.1 144.1 287.1 199.1 407.2l1 1 20 46 12 29c9.2 23.1 11.2 46.1 8.2 70.1zm46-90.1c-7-22-19-48-34-79v-1c-71-151.1-137.1-287.1-200.1-409.2l-4-6c-45-92-77-147.1-170.1-147.1-92 0-131.1 64-171.1 147.1l-3 6c-63 122.1-129.1 258.1-200.1 409.2v2l-21 46c-8 19-12 29-13 32-51 140.1 54 263.1 181.1 263.1 1 0 5 0 10-1h14c66-8 134.1-50 203.1-125.1 69 75 137.1 117.1 203.1 125.1h14c5 1 9 1 10 1 127.1.1 232.1-123 181.1-263.1z"></path></svg>
+			</div>
+			<h1>Encuentra alojamientos en Airbnb</h1>
+		</div>
+		<div class="mask"></div>
+	</header>	
+	<!-- FORMULARIO DE BÚSQUEDA -->
+	<section class="buscar">
+		<form id="buscarform" action="#" method="get">
+			<label>DÓNDE<input type="text" name="donde" placeholder="DÓNDE" class="fullw"></label>
+			<div class="fechas">
+				<label class="halfw">LLEGADA<input type="datetime" name="llegada" placeholder="dd/mm/aaaa" class="fullw"></label>
+				<label class="halfw">SALIDA<input type="datetime" name="salida" placeholder="dd/mm/aaaa" class="fullw"></label>
+			</div>
+			<label>HUÉSPEDES
+				<select name="h" class="fullw">
+					<option value="1" selected="selected">1 huésped</option>
+					<option value="2" >2 huéspedes</option>
+					<option value="3" >3 huéspedes</option>
+					<option value="4" >4 huéspedes</option>
+					<option value="5" >5 huéspedes</option>		
+				</select>
+			</label>
+			<button type="submit" class="fullw enviar">Buscar</button>
+		</form>
+	</section>
+	<!-- SECCIÓN EVALUACIÓN -->
+	<section class="evaluacion">
+		<h2>Lo que cuentan los huéspedes sobre los alojamientos de España</h2>
+		<p><strong>4,6 estrellas sobre 5</strong> con más de <strong>6.000.000 evaluaciones</strong></p>
+		<img src="imagenes/5cba96ec-3281-4fe4-92f5-c01eff128197.jpg" class="alojamiento">
+		<p>Inmejorable ubicación, a 100 metros de la mezquita, limpio, cómodo, con todo lo necesario.</p>
+		<div class="user">
+			<img src="imagenes/2e17c255-872d-4427-912d-6b5f3171c27a.jpg" alt="gabriel">
+			<p><strong>Gabriel</strong><br>Argentina</p>
+		</div>
+	</section>
+	<!-- SECCIÓN VIAJA CON AIRBNB -->
+	<section class="viaja">
+		<h2>Viaja con Airbnb</h2>
+		<article class="ventaja">
+			<svg viewBox="0 0 32 32" fill="#41C6BC" fill-opacity="0" stroke="#41C6BC" stroke-width="1.5" focusable="false" aria-hidden="true" role="presentation" stroke-linecap="round" stroke-linejoin="round" style="height: 40px; width: 40px; display: block;"><path d="m23.99 2.75c-.3 0-.6.02-.9.05-1.14.13-2.29.51-3.41 1.14-1.23.68-2.41 1.62-3.69 2.94-1.28-1.32-2.46-2.25-3.69-2.94-1.12-.62-2.27-1-3.41-1.14a7.96 7.96 0 0 0 -.9-.05c-1.88 0-7.26 1.54-7.26 8.38 0 7.86 12.24 16.33 14.69 17.95a1 1 0 0 0 1.11 0c2.45-1.62 14.69-10.09 14.69-17.95 0-6.84-5.37-8.38-7.26-8.38"></path></svg>
+			<h3>Atención al cliente 24 horas 7 días a la semana</h3>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Possimus consequatur hic harum aliquid aperiam fuga beatae, laudantium velit laborum minus omnis itaque nostrum nisi quod accusamus non alias. Doloribus, minus.
+			</p>
+		</article>
+		
+	</section>
+</body>
+</html>

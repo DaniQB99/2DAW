@@ -1,0 +1,6 @@
+header { background: #B8A9E8; }
+h1 { font-size: 2.6rem; }
+.layout { display: flex; flex-direction: row-reverse; } /* lateral a la izquierda */
+main { flex: 3; } aside { flex: 1; }
+.banner { background-image: url("../img/escritorio.jpg"); }
+.aviso { display: block; }                              /* mostrar */

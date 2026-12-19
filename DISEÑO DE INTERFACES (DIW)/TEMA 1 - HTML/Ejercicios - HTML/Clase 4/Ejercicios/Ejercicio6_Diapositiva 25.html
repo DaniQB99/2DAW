@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Imagen Adaptable con &lt;picture&gt;</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        img {
+            width: 100%;
+            height: auto;
+            max-width: 800px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Imagen Adaptable con &lt;picture&gt;</h1>
+    <p>La imagen que ves a continuación se adapta al tamaño de tu pantalla.</p>
+
+    <picture>
+        <!-- Imagen para pantallas de 800px o más -->
+        <source media="(min-width: 800px)" srcset="https://placehold.co/800x600?text=Imagen+800x600">
+        <!-- Imagen para pantallas entre 500px y 799px -->
+        <source media="(min-width: 500px)" srcset="https://placehold.co/500x375?text=Imagen+500x375">
+        <!-- Imagen para pantallas menores de 500px -->
+        <img src="https://placehold.co/300x225?text=Imagen+300x225" alt="Imagen adaptable">
+    </picture>
+
+    <p>Si tu navegador no soporta &lt;picture&gt;, se mostrará una imagen de respaldo.</p>
+    <!-- Imagen de respaldo para navegadores antiguos -->
+    <img src="https://placehold.co/600x450?text=Imagen+600x450" alt="Imagen de respaldo">
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ejercicio 1 - Catálogo con template</title>
+  </head>
+  <body>
+
+    <style>
+      #catalogo {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .producto {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 1rem;
+        width: 200px;
+      }
+      .oferta {
+        border: 2px solid crimson;
+        background: #fff3f3;
+      }
+      .producto img {
+        width: 100%;
+        border-radius: 4px;
+      }
+    </style>
+
+    <h1>Catálogo</h1>
+    <template id="tpl-producto">
+      <article class="producto">
+        <img alt="">
+        <h3 class="nombre"></h3>
+        <p class="precio"></p>
+        <button>Comprar</button>
+      </article>
+    </template>
+
+    <div id="catalogo"></div>
+
+    <script>
+      const cursos = [
+        { titulo: "Camiseta", precio: 15.00, img: "https://pic" },
+        { titulo: "Zapatillas", precio: 50.99, img: "https" },
+        { titulo: "Camiseta", precio: 20.99, img: "https" },
+        { titulo: "Gorra", precio: 9.00, img: "https" },
+      ];
+      const tpl = document.getElementById("tpl-producto");
+      const lista = document.getElementById("catalogo");
+
+      productos.forEach((p) => {
+        const copia = tpl.content.cloneNode(true); // 1. clonamos el fragmento
+        copia.querySelector("h3").textContent = curso.titulo; // 2. rellenamos
+        copia.querySelector("p").textContent = curso.desc;
+        lista.appendChild(copia); // 3. lo insertamos
+      });
+    </script>
+
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ejemplo template</title>
+    <style>
+      #lista {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .tarjeta {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 1rem;
+        width: 200px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Cursos</h1>
+    <template id="tpl-tarjeta">
+      <article class="tarjeta">
+        <h3></h3>
+        <p></p>
+      </article>
+    </template>
+    <!--Aquí insertaremos las copias -->
+    <div id="lista"></div>
+
+    <script>
+      const cursos = [
+        { titulo: "HTML", desc: "Estructura de la web" },
+        { titulo: "CSS", desc: "Estilos y maquetación" },
+        { titulo: "JS", desc: "Interactividad" },
+        { titulo: "Boostrap", desc: "Framework CSS" },
+      ];
+      const tpl = document.getElementById("tpl-tarjeta");
+      const lista = document.getElementById("lista");
+      cursos.forEach((curso) => {
+        const copia = tpl.content.cloneNode(true); // 1. clonamos el fragmento
+        copia.querySelector("h3").textContent = curso.titulo; // 2. rellenamos
+        copia.querySelector("p").textContent = curso.desc;
+        lista.appendChild(copia); // 3. lo insertamos
+      });
+    </script>
+  </body>
+</html>

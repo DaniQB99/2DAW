@@ -1,0 +1,5 @@
+header { background: #40C0CC; }                     /* color */
+h1 { font-size: 1.4rem; }                            /* tamaño de texto */
+.layout { display: flex; flex-direction: column; }   /* posición: aside abajo */
+.banner { background-image: url("../img/movil.jpg"); } /* imagen */
+aside { display: none; }                             

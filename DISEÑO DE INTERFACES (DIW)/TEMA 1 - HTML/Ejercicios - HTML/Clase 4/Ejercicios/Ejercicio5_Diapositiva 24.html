@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página con iframe y SVG</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        iframe {
+            width: 600px;
+            height: 400px;
+            border: 1px solid #ccc;
+        }
+        svg {
+            display: block;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Página con iframe y SVG</h1>
+
+    <h2>Contenido incrustado con iframe</h2>
+    <iframe src="https://www.wikipedia.org" title="Iframe de Wikipedia"></iframe>
+
+    <h2>Gráfico SVG</h2>
+    <svg width="200" height="200">
+        <circle cx="100" cy="100" r="80" fill="blue" stroke="black" stroke-width="4" />
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+        <!-- Círculo rojo exterior -->
+        <circle cx="150" cy="150" r="100" fill="red" />
+        <!-- Círculo blanco interior para crear el anillo -->
+        <circle cx="150" cy="150" r="70" fill="white" />
+        <!-- Rectángulo azul para la banda -->
+        <rect x="50" y="130" width="200" height="40" fill="blue" />
+        <!-- Texto "UNDERGROUND" -->
+        <text x="150" y="155" fill="white" font-size="24" font-family="Arial" font-weight="bold" text-anchor="middle" dominant-baseline="middle">
+          UNDERGROUND
+        </text>
+      </svg>
+      
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejemplo de Formulario con Todos los Tipos de Input</title>
+</head>
+<body>
+    <h1>Formulario con Todos los Tipos de Input</h1>
+    <form action="#" method="post">
+        <fieldset>
+            <legend>Información Personal (<strong>fieldset</strong> y <strong>legend</strong>)</legend>
+
+            <!-- Text Input -->
+            <label for="text">Texto (<strong>input type="text"</strong>):</label>
+            <input type="text" id="text" name="text"><br><br>
+
+            <!-- Password Input -->
+            <label for="password">Contraseña (<strong>input type="password"</strong>):</label>
+            <input type="password" id="password" name="password"><br><br>
+
+            <!-- Email Input -->
+            <label for="email">Correo Electrónico (<strong>input type="email"</strong>):</label>
+            <input type="email" id="email" name="email"><br><br>
+
+            <!-- Number Input -->
+            <label for="number">Número (<strong>input type="number"</strong>):</label>
+            <input type="number" id="number" name="number"><br><br>
+
+            <!-- Date Input -->
+            <label for="date">Fecha (<strong>input type="date"</strong>):</label>
+            <input type="date" id="date" name="date"><br><br>
+
+            <!-- Datetime-local Input -->
+            <label for="datetime-local">Fecha y Hora Local (<strong>input type="datetime-local"</strong>):</label>
+            <input type="datetime-local" id="datetime-local" name="datetime-local"><br><br>
+
+            <!-- Month Input -->
+            <label for="month">Mes y Año (<strong>input type="month"</strong>):</label>
+            <input type="month" id="month" name="month"><br><br>
+
+            <!-- Week Input -->
+            <label for="week">Semana y Año (<strong>input type="week"</strong>):</label>
+            <input type="week" id="week" name="week"><br><br>
+
+            <!-- Time Input -->
+            <label for="time">Hora (<strong>input type="time"</strong>):</label>
+            <input type="time" id="time" name="time"><br><br>
+
+            <!-- Color Input -->
+            <label for="color">Color Favorito (<strong>input type="color"</strong>):</label>
+            <input type="color" id="color" name="color"><br><br>
+
+            <!-- URL Input -->
+            <label for="url">Sitio Web (<strong>input type="url"</strong>):</label>
+            <input type="url" id="url" name="url"><br><br>
+
+            <!-- Tel Input -->
+            <label for="tel">Teléfono (<strong>input type="tel"</strong>):</label>
+            <input type="tel" id="tel" name="tel"><br><br>
+
+            <!-- Search Input -->
+            <label for="search">Buscar (<strong>input type="search"</strong>):</label>
+            <input type="search" id="search" name="search"><br><br>
+
+            <!-- Range Input -->
+            <label for="range">Rango (0-100) (<strong>input type="range"</strong>):</label>
+            <input type="range" id="range" name="range" min="0" max="100"><br><br>
+
+            <!-- File Input -->
+            <label for="file">Subir Archivo (<strong>input type="file"</strong>):</label>
+            <input type="file" id="file" name="file"><br><br>
+
+            <!-- Checkbox Input -->
+            <label>Intereses (<strong>input type="checkbox"</strong>):</label><br>
+            <input type="checkbox" id="interes1" name="intereses" value="Deporte">
+            <label for="interes1">Deporte</label><br>
+            <input type="checkbox" id="interes2" name="intereses" value="Música">
+            <label for="interes2">Música</label><br>
+            <input type="checkbox" id="interes3" name="intereses" value="Lectura">
+            <label for="interes3">Lectura</label><br><br>
+
+            <!-- Radio Input -->
+            <label>Género (<strong>input type="radio"</strong>):</label><br>
+            <input type="radio" id="hombre" name="genero" value="Hombre">
+            <label for="hombre">Hombre</label><br>
+            <input type="radio" id="mujer" name="genero" value="Mujer">
+            <label for="mujer">Mujer</label><br>
+
+            <!-- Image Input -->
+            <label for="image">Enviar con Imagen (<strong>input type="image"</strong>):</label><br>
+            <input type="image" id="image" src="/Users/mariluz/Documents/Clase2/Resources/enviar.png" alt="Enviar" width="100" height="30"><br><br>
+
+            <!-- Button Input -->
+            <label for="boton">Botón (<strong>input type="button"</strong>):</label><br>
+            <input type="button" id="boton" value="Haz clic" onclick="alert('¡Botón pulsado!')"><br><br>
+
+            <!-- Submit Input -->
+            <label for="submit">Enviar (<strong>input type="submit"</strong>):</label>
+            <input type="submit" id="submit" value="Enviar"><br><br>
+
+            <!-- Reset Input -->
+            <label for="reset">Restablecer (<strong>input type="reset"</strong>):</label>
+            <input type="reset" id="reset" value="Restablecer">
+        </fieldset>
+
+        <!-- Select con Optgroup y Option -->
+        <label for="pais">País (<strong>select</strong>, <strong>optgroup</strong>, <strong>option</strong>):</label>
+        <select id="pais" name="pais">
+            <optgroup label="América">
+                <option value="mx">México</option>
+                <option value="us">Estados Unidos</option>
+                <option value="ar">Argentina</option>
+            </optgroup>
+            <optgroup label="Europa">
+                <option value="es">España</option>
+                <option value="fr">Francia</option>
+                <option value="de">Alemania</option>
+            </optgroup>
+        </select><br><br>
+
+        <!-- Datalist -->
+        <label for="navegador">Navegador Favorito (<strong>input</strong> con <strong>datalist</strong>):</label>
+        <input list="navegadores" id="navegador" name="navegador">
+        <datalist id="navegadores">
+            <option value="Google Chrome">
+            <option value="Mozilla Firefox">
+            <option value="Safari">
+            <option value="Opera">
+            <option value="Edge">
+        </datalist><br><br>
+
+        <!-- Textarea -->
+        <label for="comentarios">Comentarios (<strong>textarea</strong>):</label><br>
+        <textarea id="comentarios" name="comentarios" rows="4" cols="50"></textarea><br><br>
+
+        <!-- Output -->
+        <label for="resultado">Resultado (<strong>output</strong>):</label>
+        <output id="resultado" name="resultado">Aquí se mostrará el resultado</output><br><br>
+
+        <!-- Button -->
+        <label for="boton2">Botón (<strong>button</strong>):</label><br>
+        <button type="button" id="boton2" onclick="document.getElementById('resultado').value = '¡Has pulsado el botón!'">Mostrar Resultado</button>
+
+    </form>
+</body>
+</html>

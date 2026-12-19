@@ -1,0 +1,41 @@
+/* Tamaño de letra base: cambiar a 24px para simular letra grande */
+html { font-size: 16px; }
+body { font-family: Arial, sans-serif; margin: 0; background: #eef0f3; }
+header { background: #F28C82; color: white; padding: 1em; }
+main, aside { padding: 1em; box-sizing: border-box; }
+main { background: white; }
+aside { background: #FFF5D9; }
+
+/* DISEÑO FIJO: medidas en píxeles */
+/*
+.contenedor { width: 960px; margin: 0 auto; }
+.columnas   { display: flex; }
+main        { width: 660px; }
+aside       { width: 300px; }
+*/
+/* DISEÑO ELÁSTICO: medidas en em (dependen del tamaño de letra) *//* 60 × 16px = 960px */
+/*
+contenedor { width: 60em; margin: 0 auto; }  
+.columnas   { display: flex; }
+main        { width: 40em; }
+aside       { width: 20em; }
+*/
+/* DISEÑO LÍQUIDO: medidas en porcentaje */
+/*
+.contenedor { width: 90%; max-width: 1400px; margin: 0 auto; }
+.columnas   { display: flex; }
+main        { width: 70%; }
+aside       { width: 30%; }
+*/
+/* DISEÑO RESPONSIVE: media queries (mobile-first) */
+/* Móvil: una columna, la barra lateral debajo */
+
+.contenedor { width: 100%; }
+.columnas   { display: flex; flex-direction: column; }
+
+/* Escritorio: barra lateral a la izquierda y cabecera oscura */
+@media (min-width: 1200px) {
+  .contenedor { max-width: 1200px; }
+  .columnas   { flex-direction: row-reverse; }
+  header      { background: #2D303B; }
+}

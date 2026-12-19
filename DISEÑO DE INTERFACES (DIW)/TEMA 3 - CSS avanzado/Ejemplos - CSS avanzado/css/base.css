@@ -1,0 +1,7 @@
+body { font-family: Arial, sans-serif; margin: 0; }
+header, nav, main, aside { padding: 1rem; }
+.banner { height: 150px; background-size: cover; background-position: center; }
+.aviso { display: none; }
+header, nav, main, aside, .banner, .aviso {
+  border: 2px solid #2D303B;
+}

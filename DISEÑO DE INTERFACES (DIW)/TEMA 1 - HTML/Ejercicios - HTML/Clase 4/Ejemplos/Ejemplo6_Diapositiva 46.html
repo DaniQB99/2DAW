@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title id="titulo-pagina">Página de Ejemplo con Atributos Globales</title>
+    <style>
+        .resaltado {
+            background-color: yellow;
+        }
+        .editable {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        #contador {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado del sitio -->
+    <header>
+        <h1 class="resaltado" title="Título Principal">Bienvenido a Mi Sitio Web</h1>
+        <nav>
+            <ul>
+                <li><a href="#inicio" accesskey="i">Inicio</a></li>
+                <li><a href="#servicios" accesskey="s">Servicios</a></li>
+                <li><a href="#contacto" accesskey="c">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main tabindex="0">
+        <!-- Sección de inicio -->
+        <section id="inicio">
+            <h2>Sobre Nosotros</h2>
+            <p lang="en" translate="no">Our company specializes in providing the best services.</p>
+            <p>Esta es una breve descripción sobre nuestra empresa.</p>
+            <p data-info="importante">Este párrafo contiene información importante.</p>
+            <p hidden>Este contenido está oculto y no se muestra al usuario.</p>
+            <div contenteditable="true" spellcheck="true" class="editable">
+                Este texto es editable por el usuario. Puedes modificarlo directamente.
+            </div>
+        </section>
+
+        <!-- Sección de servicios -->
+        <section id="servicios">
+            <h2>Servicios</h2>
+            <ul>
+                <li class="resaltado" data-servicio="web">Desarrollo Web</li>
+                <li data-servicio="app">Aplicaciones Móviles</li>
+                <li data-servicio="seo">Optimización SEO</li>
+            </ul>
+        </section>
+
+        <!-- Sección de contacto -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <p>Para más información, escríbenos a <a href="mailto:info@example.com">info@example.com</a>.</p>
+        </section>
+
+        <!-- Barra lateral -->
+        <aside draggable="true">
+            <p>Arrastra esta sección a otra parte de la página.</p>
+        </aside>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2023 Mi Empresa</p>
+        <p>Visitas al sitio: <span id="contador" data-contador="1000">1,000</span></p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Uso del atributo 'id' para manipular el título
+        document.getElementById('titulo-pagina').innerText = 'Página Actualizada con Atributos Globales';
+
+        // Uso del atributo 'class' para aplicar estilos
+        var elementosResaltados = document.getElementsByClassName('resaltado');
+        for (var i = 0; i < elementosResaltados.length; i++) {
+            elementosResaltados[i].style.color = 'red';
+        }
+
+        // Uso de 'data-*' para acceder a datos personalizados
+        var servicios = document.querySelectorAll('li[data-servicio]');
+        servicios.forEach(function(servicio) {
+            console.log('Servicio:', servicio.getAttribute('data-servicio'));
+        });
+
+        // Uso de 'hidden' para mostrar contenido oculto en la consola
+        var contenidoOculto = document.querySelector('p[hidden]');
+        console.log('Contenido oculto:', contenidoOculto.textContent);
+
+        // Uso de 'tabindex' para enfocar el elemento <main>
+        document.querySelector('main').addEventListener('focus', function() {
+            console.log('El elemento <main> ha sido enfocado.');
+        });
+
+        // Mensaje sobre 'accesskey'
+        console.log('Usa Alt + i para ir a Inicio, Alt + s para ir a Servicios, Alt + c para ir a Contacto.');
+
+        // Uso de 'draggable'
+        var aside = document.querySelector('aside');
+        aside.addEventListener('dragstart', function(event) {
+            event.dataTransfer.setData('text/plain', 'Contenido arrastrado desde el aside.');
+        });
+    </script>
+
+</body>
+</html>

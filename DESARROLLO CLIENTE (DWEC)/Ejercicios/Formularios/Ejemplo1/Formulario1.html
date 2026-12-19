@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <title>Demo de Formulario Accesible</title>
+
+  <div class="card">
+    <h1>Formulario de registro</h1>
+    <form action="https://httpbin.org/post" method="POST" enctype="multipart/form-data">
+
+      <label for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          name="nombre"
+          type="text"
+          required
+          minlength="2"
+          maxlength="40"
+          placeholder="Tu nombre"
+        />
+
+      <label for="email">Correo</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          placeholder="tu@ejemplo.com"
+        />
+      <small id="hint-email"
+        >Usa un correo válido para confirmar tu cuenta.</small
+      >
+
+      <label for="pass">Contraseña</label>
+        <input
+          id="pass"
+          name="pass"
+          type="password"
+          required
+          minlength="8"
+          pattern="(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}"
+          aria-describedby="hint-pass"
+          placeholder="Mínimo 8, letras y números"
+        />
+      <small id="hint-pass">Mín. 8 caracteres, mezcla letras y números.</small>
+
+      <label for="pais">País</label>
+        <select id="pais" name="pais" required>
+          <option value="" disabled selected>Selecciona...</option>
+          <option value="es">España</option>
+          <option value="mx">México</option>
+          <option value="ar">Argentina</option>
+        </select>
+
+      <fieldset>
+        <legend>Preferencias</legend>
+        <label><input type="checkbox" name="boletin" value="si" /> Recibir boletín</label>
+        <label><input type="checkbox" name="ofertas" value="si" /> Recibir ofertas</label>
+      </fieldset>
+
+      <label for="avatar">Foto (opcional)</label>
+      <input id="avatar" name="avatar" type="file" accept="image/*" />
+
+      <div class="actions">
+        <button type="reset">Limpiar</button>
+        <button type="submit">Crear cuenta</button>
+      </div>
+    </form>
+  </div>
+</html>

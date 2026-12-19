@@ -1,0 +1,29 @@
+// ===== Variables del diseño · Luces de Gran Vía =====
+
+// Colores de la paleta
+$color-fondo:     #FBF4EA;
+$color-texto:     #2B1A1F;
+$color-principal: #8E1B3A;
+$color-acento:    #E8B23A;
+$color-oscuro:    #1A0A10;
+$color-claro:     #FFFFFF;
+
+// Fuentes (con su alternativa genérica)
+$fuente-titulos: "Times New Roman", serif;
+$fuente-texto:   Arial, sans-serif;
+
+// Puntos de corte
+$bp-tablet:     768px;
+$bp-escritorio: 1200px;
+
+// Valores que se repiten
+$radio:      14px;
+$separacion: 1.5rem;
+
+// Mapa de colores de las fotos (se recorre con @each)
+$colores-galeria: (
+  escena:    #8E1B3A,
+  orquesta:      #1F3A5F,
+  vestuario:       #5B2A86,
+  ensayo: #A8541C
+);

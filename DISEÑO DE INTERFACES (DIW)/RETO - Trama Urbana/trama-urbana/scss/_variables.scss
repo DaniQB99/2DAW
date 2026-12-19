@@ -1,0 +1,36 @@
+// ==========================================================================
+// TRAMA URBANA · Variables de diseño
+// Autor: Daniel Quirós Barroso
+// ==========================================================================
+
+// Paleta de colores del estudio previo
+$color-principal: #C4572E;    // Teja: títulos, precios, encabezados de tabla
+$color-acento: #E0A526;       // Mostaza: logo, botones, etiquetas NUEVO
+$color-oscuro: #1A1A1A;       // Negro: texto principal, cabecera y pie
+$color-fondo: #F5F1EA;        // Crema: fondo general de la página
+$color-secundario: #6B6B6B;   // Gris: precio tachado y textos secundarios
+$color-blanco: #FFFFFF;       // Blanco: fondo de tarjetas y contraste en oscuro
+$color-borde: #DDD6CA;        // Borde suave para celdas de la tabla
+
+// Tipografías del sistema (con alternativa genérica)
+$fuente-titulos: 'Trebuchet MS', Helvetica, sans-serif;
+$fuente-texto: Verdana, Geneva, sans-serif;
+
+// Puntos de corte (breakpoints) para diseño mobile-first
+$bp-tablet: 768px;
+$bp-escritorio: 1200px;
+
+// Medidas y estilos reutilizables
+$ancho-maximo: 1200px;
+$espaciado: 1.5rem;
+$radio-borde: 8px;
+$radio-pildora: 999px;
+$sombra-suave: 0 4px 12px rgba(26, 26, 26, 0.1);$sombra-hover: 0 8px 20px rgba(26, 26, 26, 0.18);
+
+// Mapa de colecciones para generar estilos automáticamente con @each
+$colores-colecciones: (
+  mujer: $color-principal,
+  hombre: $color-oscuro,
+  accesorios: $color-acento,
+  rebajas: $color-principal
+);

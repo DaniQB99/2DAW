@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejemplo de Layout con Etiquetas HTML5</title>
+</head>
+<body>
+
+    <!-- Encabezado del documento -->
+    <header>
+        <h1>Sitio Web de Ejemplo</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Sobre Nosotros</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido principal del documento -->
+    <main>
+        <!-- Sección principal -->
+        <section>
+            <!-- Artículo 1 -->
+            <article>
+                <h2>Artículo de Noticias 1</h2>
+                <p>Publicado el <time datetime="2023-10-01">1 de octubre de 2023</time> por <span class="autor">Juan Pérez</span></p>
+                <p>Este es el contenido del primer artículo de noticias.</p>
+                <!-- Detalles adicionales -->
+                <details>
+                    <summary>Leer más</summary>
+                    <p>Información adicional sobre el artículo 1.</p>
+                </details>
+            </article>
+
+            <!-- Artículo 2 -->
+            <article>
+                <h2>Artículo de Noticias 2</h2>
+                <p>Publicado el <time datetime="2023-10-05">5 de octubre de 2023</time> por <span class="autor">María López</span></p>
+                <p>Este es el contenido del segundo artículo de noticias.</p>
+                <!-- Diálogo -->
+                <button onclick="document.getElementById('dialogo1').showModal();">Abrir diálogo</button>
+                <dialog id="dialogo1">
+                    <p>Este es un cuadro de diálogo.</p>
+                    <button onclick="document.getElementById('dialogo1').close();">Cerrar</button>
+                </dialog>
+            </article>
+        </section>
+
+        <!-- Barra lateral -->
+        <aside>
+            <h3>Información Adicional</h3>
+            <p>Enlaces y recursos relacionados.</p>
+            <!-- Datos adicionales -->
+            <p>Visitas al sitio: <data value="3500">3,500</data></p>
+        </aside>
+    </main>
+
+    <!-- Pie de página del documento -->
+    <footer>
+        <p>&copy; 2023 Sitio Web de Ejemplo</p>
+    </footer>
+
+</body>
+</html>

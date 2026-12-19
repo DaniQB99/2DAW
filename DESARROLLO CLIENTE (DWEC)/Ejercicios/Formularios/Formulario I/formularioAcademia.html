@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulario de Academia</title>
+    <link rel="stylesheet" href="../css/formularioAcademia.css" />
+
+  </head>
+  <body>
+    <h1>Formulario de Academia</h1>
+
+    <form action="#" method="post">
+      <fieldset>
+        <legend>Datos Personales</legend>
+        <div>
+          <label for="nombre">Nombre *</label>
+          <input type="text" id="nombre" name="nombre" minlength="3" placeholder="Indica tu nombre" required />
+        </div>
+        <div>
+          <label for="apellido">Apellidos *</label>
+          <input type="text" id="apellido" name="apellido" minlength="3" placeholder="Indica tus apellidos" required />
+        </div>
+        <div>
+          <label for="dni">DNI *</label>
+          <input type="text" id="dni" name="dni" pattern="[0-9]{8}-?[A-Za-z]{1}" placeholder="12345678A" required />
+        </div>
+        <div>
+          <label for="email">Correo electrónico *</label>
+          <input type="email" id="email" name="email" placeholder="ejemplo@dominio.com" required />
+        </div>
+        <div>
+          <label for="telefono">Teléfono *</label>
+          <input type="tel" id="telefono" name="telefono" maxlength="9" pattern="[0-9]{9}" placeholder="123456789" required />
+        </div>
+        <div>
+          <label for="pass">Contraseña</label>
+          <input type="password" id="pass" name="pass" minlength="8" pattern="[A-Za-z0-9]{8,}" placeholder="Indica tu contraseña" required />
+        </div>
+        <div>
+          <label for="pass">Repetir Contraseña</label>
+          <input type="password" id="pass" name="pass" minlength="8" pattern="[A-Za-z0-9]{8,}" placeholder="Indica tu contraseña" required />
+        </div>
+
+        <div>
+          <label for="fecha">Fecha de inicio *</label>
+          <input type="date" id="fecha" name="fecha" required />
+        </div>
+
+        <div>
+          <label for="horario">Horario </label>
+          <select id="horario" name="horario" required>
+            <option value="" disabled selected>Selecciona un horario</option>
+            <option value="mañana">Mañana</option>
+            <option value="tarde">Tarde</option>
+            <option value="noche">Noche</option>
+            <option value="ind">Indiferente</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="¿Cuantos dias quieres venir?"></label>
+          <input id="dias" name="dias" type="number" step="1" required />
+        </div>
+
+        <div>
+          Elige tu tarifa:
+          <label>
+            <input type="radio" name="tarifa" value="basica" required /> Básica 25 €/mes
+          </label>
+          <label>
+            <input type="radio" name="tarifa" value="premium" /> Premium 45 €/mes
+          </label>
+          <label>
+            <input type="radio" name="tarifa" value="vip"  /> VIP 60 €/mes
+          </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Preferencias deportivas</legend>
+        <div>
+          <p> Selecciona tus deportes favoritos</p>
+          <label>
+            <input type="checkbox" name="actividad" value="musculacion" /> Musculación
+          </label>
+          <label>
+            <input type="checkbox" name="actividad" value="yoga" /> Yoga
+          </label>
+          <label>
+            <input type="checkbox" name="actividad" value="pilates" /> Pilates
+          </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Nivel deportivo</legend>
+        <div>
+          <p> Elige el nivel</p>
+          <label>
+            <input type="radio" name="nivel" value="principiante" /> Principiante
+          </label>
+          <label>
+            <input type="radio" name="nivel" value="medio" /> Medio
+          </label>
+          <label>
+            <input type="radio" name="nivel" value="avanzado" /> Avanzado
+          </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Informacion adicional</legend>
+        <div>
+          <select id="objetivo" name="objetivo" required>
+            <option value="" disabled selected>Selecciona un objetivo</option>
+            <option value="perder">Perder peso</option>
+            <option value="ganar">Ganar masa muscular</option>
+            <option value="resistencia">Mejorar resistencia</option>\
+          </select>
+        </div>
+
+        <div>
+            <label for="comentarios">Comentarios (Max 300)</label>
+            <textarea
+              id="comentarios"
+              name="comentarios"
+              maxlength="300"
+              rows="4"
+              placeholder="Escribe tus comentarios aquí...">
+            </textarea>
+        </div>
+
+        <div>
+          <label>
+            <input name="condiciones" type="checkbox" value="si" checked required />
+          </label>
+        </div>
+
+      </fieldset>
+
+      <div>
+        <button type="submit" value="Enviar" > Enviar formulario </button>
+        <button type="reset" value="Limpiar" > Limpiar </button>
+      </div>
+
+    </form>
+
+</html>

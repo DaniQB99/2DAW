@@ -1,0 +1,5 @@
+header { background: #FCC624; }
+h1 { font-size: 2rem; }
+.layout { display: flex; }
+main { flex: 2; } aside { flex: 1; }
+.banner { background-image: url("../img/tablet.jpg"); }

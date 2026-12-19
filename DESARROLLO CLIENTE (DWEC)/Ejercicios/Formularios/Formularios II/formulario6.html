@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Subir avatar (PNG/JPG)</title>
+</head>
+<body>
+  <!--  Archivos: accept es una sugerencia, no una validación de seguridad. -->
+
+<!-- PRÁCTICA LOCAL: action="#" no guarda datos. Un envío real requiere servidor. -->
+  <!-- FORM: para subir archivos se requiere method="POST" + enctype="multipart/form-data" -->
+<!-- DEMOSTRACIÓN: action="#" no sube archivos realmente. Para hacerlo hace falta un servidor. -->
+<form action="#" method="POST" enctype="multipart/form-data" target="_self">
+
+  <!-- LABEL: texto accesible del campo -->
+  <!-- for: enlaza con el id del input -->
+  <label for="avatar">Avatar (PNG/JPG)</label>
+
+  <!-- INPUT tipo archivo:
+       - type="file": selector de archivos
+       - name="avatar": CLAVE con la que el servidor recibirá el fichero
+       - id="avatar": para asociar el label
+       - accept="image/png, image/jpeg": sugiere/extiende filtro a PNG y JPG
+       - required: obliga a seleccionar un archivo antes de enviar -->
+  <input id="avatar" name="avatar" type="file" accept="image/png, image/jpeg" required>
+
+  <!-- BOTÓN de envío -->
+  <button type="submit">Subir</button>
+</form>
+
+<!-- Notas:
+     * 'accept' es una guía de cliente: valida SIEMPRE en el servidor tipo/tamaño.
+     * Si quieres permitir varios archivos, añade 'multiple' al input:
+       <input ... multiple>
+ -->
+  <!-- RECUERDA: required comprueba campos vacíos; no sustituye validación en servidor. -->
+</body>
+</html>

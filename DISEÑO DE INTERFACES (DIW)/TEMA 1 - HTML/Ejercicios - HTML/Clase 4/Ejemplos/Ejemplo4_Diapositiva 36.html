@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejemplo de Tablas y Listas con Etiquetas</title>
+    <style>
+        /* Estilos para tablas */
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px;
+        }
+        col.highlight {
+            background-color: #f2f2f2;
+        }
+        /* Estilos para listas */
+        .directory-list {
+            list-style-type: square;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ejemplos de Listas</h1>
+
+    <!-- Lista no ordenada -->
+    <h2>1. Lista no ordenada (&lt;ul&gt;)</h2>
+    <ul>
+        <li>&lt;li&gt; Elemento A &lt;/li&gt;</li>
+        <li>&lt;li&gt; Elemento B &lt;/li&gt;</li>
+        <li>&lt;li&gt; Elemento C &lt;/li&gt;</li>
+    </ul>
+
+    <!-- Lista ordenada -->
+    <h2>2. Lista ordenada (&lt;ol&gt;)</h2>
+    <ol>
+        <li>&lt;li&gt; Primer elemento &lt;/li&gt;</li>
+        <li>&lt;li&gt; Segundo elemento &lt;/li&gt;</li>
+        <li>&lt;li&gt; Tercer elemento &lt;/li&gt;</li>
+    </ol>
+
+    <!-- Lista de descripción -->
+    <h2>3. Lista de descripción (&lt;dl&gt;)</h2>
+    <dl>
+        <dt>&lt;dt&gt; HTML &lt;/dt&gt;</dt>
+        <dd>&lt;dd&gt; Lenguaje de marcado para la creación de páginas web. &lt;/dd&gt;</dd>
+        <dt>&lt;dt&gt; CSS &lt;/dt&gt;</dt>
+        <dd>&lt;dd&gt; Lenguaje de estilos para diseñar páginas web. &lt;/dd&gt;</dd>
+        <dt>&lt;dt&gt; JavaScript &lt;/dt&gt;</dt>
+        <dd>&lt;dd&gt; Lenguaje de programación para agregar interactividad a las páginas web. &lt;/dd&gt;</dd>
+    </dl>
+
+    <!-- Menú -->
+    <h2>4. Menú (&lt;menu&gt;)</h2>
+    <menu>
+        <li>&lt;li&gt; Inicio &lt;/li&gt;</li>
+        <li>&lt;li&gt; Servicios &lt;/li&gt;</li>
+        <li>&lt;li&gt; Contacto &lt;/li&gt;</li>
+    </menu>
+
+    <!-- Lista de directorio -->
+    <h2>5. Lista de directorio (&lt;dir&gt;)</h2>
+    <p><em>Nota: La etiqueta &lt;dir&gt; está obsoleta en HTML5; se muestra aquí solo con fines ilustrativos. Usa &lt;ul&gt; en su lugar.</em></p>
+    <dir class="directory-list">
+        <li>&lt;li&gt; Archivo1.txt &lt;/li&gt;</li>
+        <li>&lt;li&gt; Imagen.png &lt;/li&gt;</li>
+        <li>&lt;li&gt; Documento.pdf &lt;/li&gt;</li>
+    </dir>
+
+    <h1>Ejemplos de Tablas</h1>
+
+    <!-- Tabla completa -->
+    <table>
+        <!-- Título de la tabla -->
+        <caption>&lt;caption&gt; Tabla de Productos &lt;/caption&gt;</caption>
+
+        <!-- Grupo de columnas -->
+        <colgroup>
+            <col class="highlight">
+            <col span="2">
+        </colgroup>
+
+        <!-- Encabezado de la tabla -->
+        <thead>
+            <tr>
+                <th>&lt;th&gt; Producto &lt;/th&gt;</th>
+                <th>&lt;th&gt; Precio &lt;/th&gt;</th>
+                <th>&lt;th&gt; Cantidad &lt;/th&gt;</th>
+            </tr>
+        </thead>
+
+        <!-- Cuerpo de la tabla -->
+        <tbody>
+            <tr>
+                <td>&lt;td&gt; Manzanas &lt;/td&gt;</td>
+                <td>&lt;td&gt; $1.00 &lt;/td&gt;</td>
+                <td>&lt;td&gt; 50 &lt;/td&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;td&gt; Naranjas &lt;/td&gt;</td>
+                <td>&lt;td&gt; $1.20 &lt;/td&gt;</td>
+                <td>&lt;td&gt; 75 &lt;/td&gt;</td>
+            </tr>
+            <tr>
+                <td>&lt;td&gt; Peras &lt;/td&gt;</td>
+                <td>&lt;td&gt; $1.50 &lt;/td&gt;</td>
+                <td>&lt;td&gt; 60 &lt;/td&gt;</td>
+            </tr>
+        </tbody>
+
+        <!-- Pie de la tabla -->
+        <tfoot>
+            <tr>
+                <td colspan="2">&lt;td colspan="2"&gt; Total de Productos &lt;/td&gt;</td>
+                <td>&lt;td&gt; 185 &lt;/td&gt;</td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>

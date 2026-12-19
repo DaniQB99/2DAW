@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Encuesta de Satisfacción</title>
+    <script>
+        function actualizarValor(valor) {
+            document.getElementById('valorCalificacion').value = valor;
+        }
+    </script>
+</head>
+<body>
+    <h1>Encuesta de Satisfacción</h1>
+    <form action="encuesta.php" method="post" autocomplete="on">
+        <fieldset>
+            <legend>Datos Personales</legend>
+
+            <!-- Nombre -->
+            <label for="nombre">Nombre (<strong>input type="text</strong>):</label>
+            <input type="text" id="nombre" name="nombre" required><br><br>
+
+            <!-- Edad -->
+            <label for="edad">Edad (<strong>input type="number</strong>):</label>
+            <input type="number" id="edad" name="edad" min="18" max="100" required><br><br>
+
+            <!-- Fecha de Visita -->
+            <label for="fecha_visita">Fecha de Visita (<strong>input type="date</strong>):</label>
+            <input type="date" id="fecha_visita" name="fecha_visita" required><br><br>
+        </fieldset>
+
+        <fieldset>
+            <legend>Opinión</legend>
+
+            <!-- Calificación General -->
+            <label for="calificacion">Calificación General (<strong>input type="range</strong>):</label>
+            <input type="range" id="calificacion" name="calificacion" min="1" max="10" value="5" oninput="actualizarValor(this.value)">
+            <output id="valorCalificacion">5</output>/10<br><br>
+
+            <!-- Servicios Utilizados -->
+            <label>Servicios Utilizados (<strong>input type="checkbox</strong>):</label><br>
+            <input type="checkbox" id="restaurante" name="servicios[]" value="Restaurante">
+            <label for="restaurante">Restaurante</label><br>
+            <input type="checkbox" id="spa" name="servicios[]" value="Spa">
+            <label for="spa">Spa</label><br>
+            <input type="checkbox" id="gimnasio" name="servicios[]" value="Gimnasio">
+            <label for="gimnasio">Gimnasio</label><br>
+            <input type="checkbox" id="piscina" name="servicios[]" value="Piscina">
+            <label for="piscina">Piscina</label><br><br>
+
+            <!-- Comentarios Adicionales -->
+            <label for="comentarios">Comentarios Adicionales (<strong>textarea</strong>):</label><br>
+            <textarea id="comentarios" name="comentarios" rows="4" cols="50"></textarea><br><br>
+
+            <!-- Color Favorito -->
+            <label for="color">Color Favorito (<strong>input type="color</strong>):</label>
+            <input type="color" id="color" name="color"><br><br>
+        </fieldset>
+
+        <!-- Botones -->
+        <input type="submit" value="Enviar Encuesta">
+        <input type="reset" value="Restablecer">
+    </form>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cambiar color</title>
+  </head>
+  <body>
+    <button id="cambiarBoton">Haz click aqui</button>
+
+    <script>
+      const cambiarBoton = document.getElementById("cambiarBoton");
+
+      function cambiarBody() {
+        //cambiar boton
+        document.body.style.backgroundColor = 'blue';
+      }
+
+      //ejecutar cambio al pulsar el boton
+      cambiarBoton.addEventListener('click', cambiarBody)
+
+    </script>
+  </body>
+</html>

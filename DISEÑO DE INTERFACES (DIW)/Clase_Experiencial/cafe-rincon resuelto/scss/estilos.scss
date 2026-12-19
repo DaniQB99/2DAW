@@ -1,0 +1,308 @@
+// ===== Rincón del Café · estilos.scss =====
+@use 'variables' as v;
+@use 'mixins' as m;
+
+/* ===== 1. Reglas generales ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: v.$fuente-texto;
+  font-size: m.rem(16);
+  line-height: 1.6;
+  background: v.$color-fondo;
+  color: v.$color-texto;
+}
+
+h1, h2, h3 {
+  font-family: v.$fuente-titulos;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+section {
+  padding: m.rem(40) v.$separacion;
+}
+
+h2 {
+  font-size: m.rem(30);
+  color: v.$color-principal;
+  margin-top: 0;
+}
+
+/* ===== 2. Cabecera fija ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: v.$color-principal;
+  color: v.$color-claro;
+  padding: m.rem(12) v.$separacion;
+
+  .logo {
+    margin: 0 0 m.rem(8);
+    font-size: m.rem(26);
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: m.rem(8) m.rem(16);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    color: v.$color-claro;
+    text-decoration: none;
+
+    &:hover {
+      color: v.$color-acento;
+    }
+  }
+
+  @include m.desde(v.$bp-tablet) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .logo {
+      margin: 0;
+    }
+  }
+}
+
+/* ===== 3. Portada ===== */
+#inicio {
+  text-align: center;
+  padding: m.rem(80) v.$separacion;
+  background: linear-gradient(135deg, v.$color-oscuro, v.$color-principal);
+  color: v.$color-claro;
+
+  h2 {
+    color: v.$color-claro;
+    font-size: m.rem(34);
+    text-shadow: 2px 3px 6px rgba(0, 0, 0, .5);
+  }
+
+  .boton {
+    @include m.boton(v.$color-acento, #F2A91E);
+  }
+
+  @include m.desde(v.$bp-escritorio) {
+    h2 {
+      font-size: m.rem(56);
+    }
+  }
+}
+
+/* ===== 4. La carta (tarjetas con Flexbox) ===== */
+.productos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$separacion;
+  justify-content: center;
+}
+
+.producto {
+  @include m.tarjeta;
+  position: relative;
+  flex: 0 1 100%;
+  max-width: 420px;
+  transition: transform .3s ease;
+
+  &:hover {
+    transform: scale(1.04);
+  }
+
+  img {
+    border-radius: m.rem(8);
+  }
+
+  h3 {
+    margin: m.rem(12) 0 m.rem(4);
+  }
+
+  .precio {
+    margin: 0;
+    font-weight: 700;
+    color: v.$color-principal;
+  }
+
+  .etiqueta {
+    position: absolute;
+    top: m.rem(24);
+    right: m.rem(24);
+    background: v.$color-acento;
+    color: v.$color-oscuro;
+    font-weight: 700;
+    font-size: m.rem(13);
+    padding: m.rem(4) m.rem(10);
+    border-radius: m.rem(20);
+  }
+
+  @include m.desde(v.$bp-tablet) {
+    flex: 0 1 calc(50% - #{v.$separacion * .5});
+  }
+
+  @include m.desde(v.$bp-escritorio) {
+    flex: 0 1 calc(33.333% - #{v.$separacion * .67});
+  }
+}
+
+/* ===== 5. Categorías (Grid) ===== */
+.categorias {
+  display: grid;
+  gap: v.$separacion;
+  grid-template-areas:
+    "cafes"
+    "tes"
+    "dulces"
+    "brunch";
+
+  article {
+    color: v.$color-claro;
+    padding: v.$separacion;
+    border-radius: v.$radio;
+
+    h3 {
+      margin: m.rem(12) 0 m.rem(4);
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // Una clase de color por colección, generada desde el mapa
+  @each $nombre, $color in v.$colores-categorias {
+    .#{$nombre} {
+      grid-area: #{$nombre};
+      background: $color;
+    }
+  }
+
+  @include m.desde(v.$bp-tablet) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "cafes tes"
+      "dulces brunch";
+  }
+
+  @include m.desde(v.$bp-escritorio) {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      "brunch brunch cafes"
+      "brunch brunch tes"
+      "dulces dulces dulces";
+  }
+}
+
+/* ===== 6. Tabla de tamaños y precios ===== */
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 480px;
+
+  caption {
+    margin-bottom: m.rem(8);
+    font-style: italic;
+  }
+
+  th, td {
+    border: 1px solid v.$color-principal;
+    padding: m.rem(10);
+    text-align: center;
+  }
+
+  th {
+    background: v.$color-principal;
+    color: v.$color-claro;
+  }
+
+  tbody tr:nth-child(odd) {
+    background: #F3E6D6;
+  }
+
+  tbody tr:nth-child(even) {
+    background: v.$color-claro;
+  }
+}
+
+/* ===== 7. Sobre nosotros ===== */
+#nosotros {
+  overflow: hidden;
+
+  .foto {
+    float: left;
+    width: m.rem(150);
+    height: m.rem(150);
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 v.$separacion m.rem(8) 0;
+  }
+}
+
+/* ===== 8. Contacto y pie ===== */
+#contacto {
+  .horario {
+    list-style: none;
+    padding: 0;
+    max-width: 380px;
+
+    li {
+      padding: m.rem(6) 0;
+      border-bottom: 1px dashed v.$color-principal;
+    }
+  }
+
+  .redes {
+    display: flex;
+    gap: v.$separacion;
+    list-style: none;
+    padding: 0;
+  }
+
+  a {
+    color: v.$color-principal;
+    font-weight: 700;
+  }
+}
+
+footer {
+  background: v.$color-oscuro;
+  color: v.$color-fondo;
+  text-align: center;
+  padding: v.$separacion;
+
+  a {
+    color: v.$color-acento;
+  }
+
+  .subir {
+    position: fixed;
+    bottom: m.rem(16);
+    right: m.rem(16);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+    @include m.boton(v.$color-acento, #F2A91E);
+  }
+}
+
+/* ===== Escritorio: contenido centrado ===== */
+@include m.desde(v.$bp-escritorio) {
+  main > section:not(#inicio) {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,369 @@
+/* ===== 1. Reglas generales ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Palatino Linotype", Palatino, serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  background: #F2FAFC;
+  color: #12303B;
+}
+
+h1, h2, h3 {
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+section {
+  padding: 2.5rem 1.5rem;
+}
+
+h2 {
+  font-size: 1.875rem;
+  color: #0B6E8A;
+  margin-top: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ===== 2. Cabecera fija ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #0B6E8A;
+  color: #FFFFFF;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 4px solid #FF7A45;
+}
+
+header .logo {
+  margin: 0 0 0.5rem;
+  font-size: 1.625rem;
+  letter-spacing: 0.08em;
+}
+
+header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+header nav a {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+header nav a:hover {
+  color: #FF7A45;
+}
+
+/* ===== 3. Portada ===== */
+#inicio {
+  text-align: center;
+  padding: 5rem 1.5rem;
+  background: linear-gradient(to bottom, #0B6E8A, #0A2A35);
+  color: #FFFFFF;
+}
+
+#inicio h2 {
+  color: #FFFFFF;
+  font-size: 2.125rem;
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+#inicio .boton {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  background: #FF7A45;
+  color: #0A2A35;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#inicio .boton:hover {
+  background: #FF9566;
+  transform: translateY(-2px);
+}
+
+/* ===== 4. Cursos (tarjetas con Flexbox) ===== */
+.cursos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.curso {
+  position: relative;
+  flex: 0 1 100%;
+  max-width: 420px;
+  background: #FFFFFF;
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(10, 42, 53, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.curso:hover {
+  transform: scale(1.04);
+}
+
+.curso img {
+  border-radius: 0.5rem;
+}
+
+.curso h3 {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.curso .precio {
+  margin: 0;
+  font-weight: 700;
+  color: #0B6E8A;
+}
+
+.curso .etiqueta {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: #FF7A45;
+  color: #0A2A35;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 1.25rem;
+}
+
+/* ===== 5. Servicios (Grid) ===== */
+.servicios {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-areas:
+    "alquiler"
+    "tienda"
+    "fotos"
+    "alojamiento";
+}
+
+.servicios article {
+  color: #FFFFFF;
+  padding: 1.5rem;
+  border-radius: 14px;
+}
+
+.servicios article h3 {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.servicios article p {
+  margin: 0;
+}
+
+.servicios .alquiler    { grid-area: alquiler;    background: #0B6E8A; }
+.servicios .tienda      { grid-area: tienda;      background: #1F7A62; }
+.servicios .fotos       { grid-area: fotos;       background: #6A4C93; }
+.servicios .alojamiento { grid-area: alojamiento; background: #B5472F; }
+
+/* ===== 6. Tabla de horarios ===== */
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+table caption {
+  margin-bottom: 0.5rem;
+  font-style: italic;
+}
+
+table th,
+table td {
+  border: 1px solid #0B6E8A;
+  padding: 0.625rem;
+  text-align: center;
+}
+
+table th {
+  background: #0B6E8A;
+  color: #FFFFFF;
+}
+
+table tbody tr:nth-child(odd) {
+  background: #E1F1F6;
+}
+
+table tbody tr:nth-child(even) {
+  background: #FFFFFF;
+}
+
+/* ===== 7. Sobre nosotros ===== */
+#nosotros {
+  overflow: hidden;
+}
+
+#nosotros .foto {
+  float: left;
+  width: 9.375rem;
+  height: 9.375rem;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 1.5rem 0.5rem 0;
+}
+
+/* ===== 8. Contacto, formulario y pie ===== */
+#contacto .horario {
+  list-style: none;
+  padding: 0;
+  max-width: 380px;
+}
+
+#contacto .horario li {
+  padding: 0.375rem 0;
+  border-bottom: 1px dashed #0B6E8A;
+}
+
+#contacto .redes {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+#contacto a {
+  color: #0B6E8A;
+  font-weight: 700;
+}
+
+.formulario {
+  max-width: 480px;
+}
+
+.formulario label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.formulario input,
+.formulario textarea {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.625rem;
+  border: 2px solid #0B6E8A;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+  outline: 3px solid #FF7A45;
+}
+
+.formulario button {
+  margin-top: 1rem;
+  padding: 0.75rem 1.75rem;
+  background: #FF7A45;
+  color: #0A2A35;
+  border: none;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.formulario button:hover {
+  background: #FF9566;
+}
+
+footer {
+  background: #0A2A35;
+  color: #F2FAFC;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+footer a {
+  color: #FF7A45;
+}
+
+footer .subir {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  background: #FF7A45;
+  color: #0A2A35;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Tableta ===== */
+@media (min-width: 768px) {
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header .logo {
+    margin: 0;
+  }
+
+  .curso {
+    flex: 0 1 calc(50% - 0.75rem);   /* 2 por fila (restando la mitad del gap) */
+  }
+
+  .servicios {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "alquiler tienda"
+      "fotos alojamiento";
+  }
+}
+
+/* ===== Escritorio ===== */
+@media (min-width: 1200px) {
+
+  #inicio h2 {
+    font-size: 3.5rem;
+  }
+
+  .curso {
+    flex: 0 1 calc(33.333% - 1rem);  /* 3 por fila */
+  }
+
+  .servicios {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      "alquiler tienda tienda"
+      "alquiler fotos alojamiento";
+  }
+
+  main > section:not(#inicio) {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+}

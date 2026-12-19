@@ -1,0 +1,66 @@
+/* ---- Estilos generales ---- */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: white;
+  color: #222;
+}
+nav, footer {
+  background: #40C0CC;
+  padding: 1rem;
+}
+nav a {
+  color: white;
+  margin-right: 1rem;
+}
+main {
+  padding: 1rem;
+}
+a {
+  color: #1F8F9A;
+}
+
+/* Galería: por defecto, fotos una debajo de otra (vertical) */
+.galeria {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.foto {
+  flex: 1;
+  height: 120px;
+  background: #FCC624;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+/* ---- 1. ORIENTACIÓN: en horizontal, fotos en fila ---- */
+@media (orientation: landscape) {
+  .galeria {
+    flex-direction: row;
+  }
+}
+
+/* ---- 2. IMPRIMIR: ocultar menú y pie, mostrar las URL ---- */
+@media print {
+  nav, footer {
+    display: none;
+  }
+  a::after {
+    content: " (" attr(href) ")";
+  }
+}
+
+/* ---- 3. MODO OSCURO: si el sistema está en modo oscuro ---- */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #121212;
+    color: #eee;
+  }
+  a {
+    color: #7FD4DC;
+  }
+}

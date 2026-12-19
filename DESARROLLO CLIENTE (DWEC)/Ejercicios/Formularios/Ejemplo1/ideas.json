@@ -1,0 +1,81 @@
+{
+  "nodo_central": "APLICACIÓN",
+  "ramas": [
+    {
+      "nombre": "Medio de Pago",
+      "cadena": [
+        "Tarjeta de crédito",
+        "Dinero",
+        "Cartera",
+        "bolso / mochila",
+        "complemento"
+      ]
+    },
+    {
+      "nombre": "Gestión y Control",
+      "cadena": [
+        "gestión",
+        "control",
+        "líder",
+        "mando",
+        "CEREBRO"
+      ]
+    },
+    {
+      "nombre": "Vínculo Humano",
+      "cadena": [
+        "compañero",
+        "unión",
+        "fuerza",
+        "poder"
+      ]
+    },
+    {
+      "nombre": "Análisis y Datos",
+      "cadena": [
+        "moneda",
+        "contabilizar",
+        "análisis",
+        "gráfica",
+        "filtro"
+      ]
+    },
+    {
+      "nombre": "Finanzas Operativas",
+      "cadena": [
+        "finanzas",
+        "organización",
+        "gastos",
+        "números",
+        "calculadora",
+        "cuentas"
+      ]
+    },
+    {
+      "nombre": "Inteligencia Artificial",
+      "cadena": [
+        "inteligencia artificial",
+        "resolutivo",
+        "rapidez",
+        "tiempo",
+        "reloj"
+      ]
+    },
+    {
+      "nombre": "Objetivo y Motivación",
+      "cadena": [
+        "presupuesto",
+        "objetivo",
+        "sacrificio",
+        "trabajo",
+        "recompensa",
+        "ganancia",
+        "felicidad"
+      ]
+    }
+  ],
+  "naming_branding": [
+    "MOVA",
+    "SAVIA - SavIA"
+  ]
+}

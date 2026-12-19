@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Formulario mínimo comentado</title>
+</head>
+<body>
+  <!-- Formulario mínimo: label, input, required y submit. -->
+
+<!-- PRÁCTICA LOCAL: action="#" no guarda datos. Un envío real requiere servidor. -->
+  <!-- FORM: contenedor que agrupa campos y define cómo/ dónde se envían los datos -->
+<!-- action: URL de destino del envío -->
+<!-- method: GET (añade datos a la URL) o POST (envía en el cuerpo de la petición) -->
+<!-- enctype: cómo se codifican los datos (si hay archivos: multipart/form-data) -->
+<!-- target: dónde abrir la respuesta (_self, _blank…) -->
+<form action="#" method="GET"  target="_self">
+
+  <!-- LABEL: nombre visible y accesible del campo -->
+  <!-- for: id del input al que etiqueta (clic en el label = foco en el input) -->
+  <label for="user">Usuario</label>
+
+  <!-- INPUT: campo de entrada -->
+  <!-- id: identifica el control (y lo enlaza con el label) -->
+  <!-- name: CLAVE que viajará al servidor (sin name, NO se envía el valor) -->
+  <!-- type: tipo de dato (text por defecto; podría ser email, number, etc.) -->
+  <!-- required: activa validación nativa (impide enviar vacío) -->
+  <!-- placeholder: pista visual (no sustituye al label) -->
+  <!-- autocomplete: sugiere datos guardados (token estándar: username) -->
+  <input id="user" name="user" type="text" required placeholder="Tu usuario" autocomplete="username">
+
+  <!-- BUTTON: dispara el envío del formulario -->
+  <!-- type="submit": lanza validación y realiza la petición al action -->
+  <button type="submit">Enviar</button>
+
+</form>
+
+  <!-- RECUERDA: required comprueba campos vacíos; no sustituye validación en servidor. -->
+</body>
+</html>

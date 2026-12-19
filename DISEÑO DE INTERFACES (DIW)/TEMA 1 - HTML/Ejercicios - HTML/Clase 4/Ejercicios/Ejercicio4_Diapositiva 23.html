@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mapa de Imagen Interactivo</title>
+    <script>
+        function mensajeArea3() {
+            alert("Has hecho clic en el Área 3");
+        }
+    </script>
+</head>
+<body>
+    <h1>Mapa de Imagen Interactivo</h1>
+    <p>Haz clic en las diferentes áreas de la imagen:</p>
+
+    <img src="https://placehold.co/600x400" alt="Mapa Interactivo" usemap="#mapa-ejemplo">
+
+    <map name="mapa-ejemplo">
+        <!-- Área 1: Rectángulo izquierdo -->
+        <area shape="rect" coords="0,0,200,400" alt="Área 1" href="https://www.example.com/area1">
+        <!-- Área 2: Rectángulo central -->
+        <area shape="rect" coords="200,0,400,400" alt="Área 2" href="https://www.example.com/area2">
+        <!-- Área 3: Rectángulo derecho -->
+        <area shape="rect" coords="400,0,600,400" alt="Área 3" href="javascript:mensajeArea3();">
+    </map>
+</body>
+</html>

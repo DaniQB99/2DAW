@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Propiedades de Texto y Fuentes en CSS</title>
+    <style>
+        /* text-indent */
+        .texto-indentado {
+            text-indent: 50px;
+        }
+
+        /* text-align */
+        .alineado-izquierda {
+            text-align: left;
+        }
+        .alineado-centro {
+            text-align: center;
+        }
+        .alineado-derecha {
+            text-align: right;
+        }
+        .justificado {
+            text-align: justify;
+        }
+
+        /* text-decoration */
+        .subrayado {
+            text-decoration: underline;
+        }
+        .sobrayado {
+            text-decoration: overline;
+        }
+        .tachado {
+            text-decoration: line-through;
+        }
+
+        /* letter-spacing */
+        .espacio-entre-letras {
+            letter-spacing: 3px;
+        }
+
+        /* word-spacing */
+        .espacio-entre-palabras {
+            word-spacing: 10px;
+        }
+
+        /* text-transform */
+        .mayusculas {
+            text-transform: uppercase;
+        }
+        .minusculas {
+            text-transform: lowercase;
+        }
+        .capitalizado {
+            text-transform: capitalize;
+        }
+
+        /* line-height */
+        .interlineado {
+            line-height: 2;
+        }
+
+        /* vertical-align */
+        .superindice {
+            vertical-align: super;
+            font-size: smaller;
+        }
+        .subindice {
+            vertical-align: sub;
+            font-size: smaller;
+        }
+
+        /* font-family */
+        .fuente-serif {
+            font-family: 'Times New Roman', serif;
+        }
+        .fuente-sans-serif {
+            font-family: Arial, sans-serif;
+        }
+        .fuente-monospace {
+            font-family: 'Courier New', monospace;
+        }
+
+        /* font-style */
+        .estilo-normal {
+            font-style: normal;
+        }
+        .estilo-cursiva {
+            font-style: italic;
+        }
+        .estilo-oblicua {
+            font-style: oblique;
+        }
+
+        /* font-variant */
+        .variante-normal {
+            font-variant: normal;
+        }
+        .variante-small-caps {
+            font-variant: small-caps;
+        }
+
+        /* font-weight */
+        .peso-normal {
+            font-weight: normal;
+        }
+        .peso-negrita {
+            font-weight: bold;
+        }
+        .peso-900 {
+            font-weight: 900;
+        }
+
+        /* font-size */
+        .tamano-pequeno {
+            font-size: 12px;
+        }
+        .tamano-medio {
+            font-size: 16px;
+        }
+        .tamano-grande {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- text-indent -->
+    <p class="texto-indentado">
+        Este párrafo tiene un <strong>text-indent</strong> de 50px, lo que desplaza la primera línea hacia la derecha.
+    </p>
+
+    <!-- text-align -->
+    <p class="alineado-izquierda">
+        Este texto está alineado a la izquierda usando <strong>text-align: left;</strong>
+    </p>
+    <p class="alineado-centro">
+        Este texto está centrado usando <strong>text-align: center;</strong>
+    </p>
+    <p class="alineado-derecha">
+        Este texto está alineado a la derecha usando <strong>text-align: right;</strong>
+    </p>
+    <p class="justificado">
+        Este texto está justificado usando <strong>text-align: justify;</strong> para que se alinee en ambos márgenes, ajustando el espacio entre palabras.
+    </p>
+
+    <!-- text-decoration -->
+    <p class="subrayado">
+        Este texto está subrayado usando <strong>text-decoration: underline;</strong>
+    </p>
+    <p class="sobrayado">
+        Este texto tiene una línea sobre él usando <strong>text-decoration: overline;</strong>
+    </p>
+    <p class="tachado">
+        Este texto está tachado usando <strong>text-decoration: line-through;</strong>
+    </p>
+
+    <!-- letter-spacing -->
+    <p class="espacio-entre-letras">
+        Este texto tiene un espaciado entre letras de 3px usando <strong>letter-spacing: 3px;</strong>
+    </p>
+
+    <!-- word-spacing -->
+    <p class="espacio-entre-palabras">
+        Este texto tiene un espaciado entre palabras de 10px usando <strong>word-spacing: 10px;</strong>
+    </p>
+
+    <!-- text-transform -->
+    <p class="mayusculas">
+        Este texto está en mayúsculas usando <strong>text-transform: uppercase;</strong>
+    </p>
+    <p class="minusculas">
+        ESTE TEXTO ESTÁ EN MINÚSCULAS USANDO <strong>text-transform: lowercase;</strong>
+    </p>
+    <p class="capitalizado">
+        este texto está capitalizado usando <strong>text-transform: capitalize;</strong>
+    </p>
+
+    <!-- line-height -->
+    <p class="interlineado">
+        Este párrafo tiene un interlineado de 2 usando <strong>line-height: 2;</strong> lo que aumenta el espacio entre líneas para mejorar la legibilidad.
+    </p>
+
+    <!-- vertical-align -->
+    <p>
+        Este es un texto con un superíndice<sup class="superindice">1</sup> y un subíndice<sub class="subindice">2</sub> usando <strong>vertical-align: super;</strong> y <strong>vertical-align: sub;</strong>
+    </p>
+
+    <!-- font-family -->
+    <p class="fuente-serif">
+        Este texto utiliza una fuente serif: <strong>font-family: 'Times New Roman', serif;</strong>
+    </p>
+    <p class="fuente-sans-serif">
+        Este texto utiliza una fuente sans-serif: <strong>font-family: Arial, sans-serif;</strong>
+    </p>
+    <p class="fuente-monospace">
+        Este texto utiliza una fuente monospace: <strong>font-family: 'Courier New', monospace;</strong>
+    </p>
+
+    <!-- font-style -->
+    <p class="estilo-normal">
+        Este texto tiene estilo normal usando <strong>font-style: normal;</strong>
+    </p>
+    <p class="estilo-cursiva">
+        Este texto está en cursiva usando <strong>font-style: italic;</strong>
+    </p>
+    <p class="estilo-oblicua">
+        Este texto está en estilo oblicuo usando <strong>font-style: oblique;</strong>
+    </p>
+
+    <!-- font-variant -->
+    <p class="variante-normal">
+        Este texto es normal usando <strong>font-variant: normal;</strong>
+    </p>
+    <p class="variante-small-caps">
+        Este texto está en versalitas usando <strong>font-variant: small-caps;</strong>
+    </p>
+
+    <!-- font-weight -->
+    <p class="peso-normal">
+        Este texto tiene peso normal usando <strong>font-weight: normal;</strong>
+    </p>
+    <p class="peso-negrita">
+        Este texto está en negrita usando <strong>font-weight: bold;</strong>
+    </p>
+    <p class="peso-900">
+        Este texto tiene un peso de 900 usando <strong>font-weight: 900;</strong>
+    </p>
+
+    <!-- font-size -->
+    <p class="tamano-pequeno">
+        Este texto es pequeño usando <strong>font-size: 12px;</strong>
+    </p>
+    <p class="tamano-medio">
+        Este texto es mediano usando <strong>font-size: 16px;</strong>
+    </p>
+    <p class="tamano-grande">
+        Este texto es grande usando <strong>font-size: 24px;</strong>
+    </p>
+
+</body>
+</html>

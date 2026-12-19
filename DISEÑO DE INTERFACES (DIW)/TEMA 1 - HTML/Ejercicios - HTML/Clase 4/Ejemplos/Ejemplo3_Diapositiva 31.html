@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejemplo de Audio y Video</title>
+</head>
+<body>
+    <h1>Ejemplo de etiqueta &lt;audio&gt;</h1>
+    <audio controls>
+        <source src="../Resources/audio.mp3" type="audio/mpeg">
+        <source src="../Resources/audio.ogg" type="audio/ogg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <h1>Ejemplo de etiqueta &lt;video&gt;</h1>
+    <video width="640" height="480" controls>
+        <source src="../Resources/movie.mp4" type="video/mp4">
+        <source src="../Resources/movie.webm" type="video/webm">
+        Tu navegador no soporta el elemento de video.
+        <track src="../Resources/subtitulos.vtt" kind="subtitles" srclang="es" label="Español">
+    </video>
+</body>
+</html>

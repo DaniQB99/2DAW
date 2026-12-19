@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Contacto</title>
+</head>
+<body>
+    <h1>Contacto</h1>
+    <form action="contacto.php" method="post" autocomplete="on">
+        <fieldset>
+            <legend>Información Personal</legend>
+
+            <!-- Nombre -->
+            <label for="nombre">Nombre (<strong>input type="text</strong>):</label>
+            <input type="text" id="nombre" name="nombre" required><br><br>
+
+            <!-- Correo Electrónico -->
+            <label for="email">Correo Electrónico (<strong>input type="email</strong>):</label>
+            <input type="email" id="email" name="email" required><br><br>
+
+            <!-- Teléfono -->
+            <label for="telefono">Teléfono (<strong>input type="tel</strong>):</label>
+            <input type="tel" id="telefono" name="telefono" pattern="[0-9]{9}" placeholder="123456789"><br><br>
+        </fieldset>
+
+        <fieldset>
+            <legend>Mensaje</legend>
+
+            <!-- Asunto -->
+            <label for="asunto">Asunto (<strong>select</strong>):</label>
+            <select id="asunto" name="asunto" required>
+                <option value="">Seleccione un asunto</option>
+                <option value="consulta">Consulta</option>
+                <option value="sugerencia">Sugerencia</option>
+                <option value="reclamo">Reclamo</option>
+            </select><br><br>
+
+            <!-- Mensaje -->
+            <label for="mensaje">Mensaje (<strong>textarea</strong>):</label><br>
+            <textarea id="mensaje" name="mensaje" rows="5" cols="50" required></textarea><br><br>
+        </fieldset>
+
+        <!-- Campo Oculto -->
+        <input type="hidden" name="token" value="ABC123XYZ">
+
+        <!-- Botones -->
+        <button type="submit">Enviar</button>
+        <button type="reset">Restablecer</button>
+    </form>
+</body>
+</html>
