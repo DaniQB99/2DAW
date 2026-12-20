@@ -39,16 +39,6 @@ select {
   box-sizing: border-box;
 }
 
-/* Campos con error: borde rojo */
-.error {
-  border: 2px solid red !important;
-}
-
-.mensaje {
-  color: red;
-  font-size: 13px;
-}
-
 button {
   width: 100%;
   padding: 10px;
